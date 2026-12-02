@@ -1,0 +1,68 @@
+# Student Learning Platform: frontend, backend and database in Docker.
+#
+#   users ──> frontend (Nginx, port ${FRONTEND_PORT:-3000}) ──/api──> backend (Spring Boot) ──> database (MySQL)
+#
+# Only the frontend is published to your computer. The backend and MySQL
+# are reachable only inside the private "slp-network".
+
+services:
+  database:
+    image: mysql:8.0
+    container_name: slp-database
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-student_learning}
+      MYSQL_USER: ${MYSQL_USER:-slp_app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-slp_app_password}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks:
+      - slp-network
+
+  backend:
+    build: ./backend
+    container_name: slp-backend
+    restart: unless-stopped
+    environment:
+      DB_URL: jdbc:mysql://database:3306/${MYSQL_DATABASE:-student_learning}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: ${MYSQL_USER:-slp_app}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-slp_app_password}
+      # Signs login tokens. Set a long random value in .env; if empty, users are logged out on every restart.
+      AUTH_SECRET: ${AUTH_SECRET:-}
+      # Chatbot: one or more Groq API keys, comma-separated. The backend switches key when one hits its limit.
+      GROQ_API_KEYS: ${GROQ_API_KEYS:-}
+      GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
+      # Search: optional YouTube Data API key. Without it, video results are skipped.
+      YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
+    volumes:
+      # AI-generated courses are saved here as /app/data/generated-courses.json and survive rebuilds.
+      - course-data:/app/data
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - slp-network
+
+  frontend:
+    build: ./frontend
+    container_name: slp-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      - backend
+    networks:
+      - slp-network
+
+volumes:
+  mysql-data:
+  course-data:
+
+networks:
+  slp-network:
