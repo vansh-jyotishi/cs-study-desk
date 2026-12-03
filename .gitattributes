@@ -1,0 +1,2 @@
+# Keep Linux line endings for scripts that run on the AWS server
+*.sh text eol=lf

@@ -173,3 +173,15 @@ The four built-in courses are in `frontend/js/courses.js`. Each course has its t
 - The chatbot's conversation lives in the browser tab and is gone when the page is reloaded.
 - AI-generated courses aren't reviewed by a person. Questions or explanations can occasionally be wrong.
 - Not built yet: password reset.
+
+## Put the frontend on Render (free static site)
+
+The backend already runs on Render. The frontend is plain files, so it can be a free Render **Static Site**.
+
+1. The backend address lives in one place: `frontend/js/config.js`, the line `RENDER_BACKEND_URL = "..."`. Make sure it matches your backend's URL on Render (no slash at the end). Push the change to GitHub.
+2. On Render: **New > Static Site**, pick the `cs-study-desk` repo.
+3. Settings: **Root Directory** leave empty, **Build Command** leave empty, **Publish Directory** `frontend`.
+4. Click **Create Static Site**. Your site gets an address like `https://<name>.onrender.com`.
+
+Docker on your computer keeps working as before: on `localhost` the page still uses `/api` through Nginx.
+The free backend sleeps after 15 minutes without visits, so the first login or search after a break can take about a minute.

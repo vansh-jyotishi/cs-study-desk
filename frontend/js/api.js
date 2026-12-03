@@ -19,7 +19,10 @@ const Api = (() => {
     try {
       res = await fetch(base + path, { ...options, headers });
     } catch (e) {
-      const err = new Error("Can't reach the server. Check that the backend is running, then try again.");
+      // The free Render backend sleeps when idle and takes about a minute to wake up.
+      const err = new Error(window.APP_CONFIG.IS_REMOTE
+        ? "The server is waking up (this can take about a minute). Please try again shortly."
+        : "Can't reach the server. Check that the backend is running, then try again.");
       err.offline = true;
       throw err;
     }
