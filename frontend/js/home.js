@@ -1,5 +1,6 @@
 // Homepage only. app.js calls HomePage.render() for the "#/" route (and falls back to its own renderHome if this file is missing).
 // Uses helpers defined in app.js (app, esc, pct, firstName, colorVar, loadProgress); they exist by the time render() runs.
+// The 3D scenes (canvas elements with data-fx) are drawn by js/fx.js; app.js starts them after each page is drawn.
 window.HomePage = (() => {
   // Question text may hold <code> tags; allow those and escape everything else.
   const richText = s => esc(s).replace(/&lt;(\/?)code&gt;/g, "<$1code>");
@@ -14,13 +15,13 @@ window.HomePage = (() => {
     if (!pick) return "";
     const { c, q } = pick;
     return `
-      <div class="try" data-key="${esc(pick.key)}" data-answer="${q.answer}">
+      <div class="try" data-key="${esc(pick.key)}" data-answer="${q.answer}" style="${colorVar(c)}">
         <div class="try-head">
           <span class="try-course"><span class="code">${esc(c.code)}</span> ${esc(c.name)}</span>
           <button class="try-next" type="button">Another question</button>
         </div>
         <p class="try-q">${richText(q.q)}</p>
-        <div class="try-opts">
+        <div class="try-opts${q.options.some(o => String(o).split(/\s+/).some(word => word.length > 16)) ? " one" : ""}">
           ${q.options.map((o, i) => `<button class="try-opt" type="button" data-i="${i}"><span class="letter">${"ABCD"[i]}</span><span>${esc(o)}</span></button>`).join("")}
         </div>
         <div class="try-out" aria-live="polite"></div>
@@ -64,28 +65,42 @@ window.HomePage = (() => {
       ? `<span class="tile-progress"><span class="bar" aria-hidden="true"><span style="width:${percent}%"></span></span><span class="tile-score">Best ${p.bestScore}/${p.bestTotal}</span></span>`
       : `<span class="tile-progress"><span class="bar" aria-hidden="true"><span style="width:0"></span></span><span class="tile-score">Not tested yet</span></span>`;
     return `
-      <a class="tile" href="#/courses/${c.id}">
-        <span class="tile-code" aria-hidden="true">${esc(c.code)}</span>
-        <span class="tile-body">
+      <a class="tile" href="#/courses/${c.id}" style="${colorVar(c)}">
+        <div class="tile-art" aria-hidden="true">
+          <canvas data-fx="obj" data-obj="${esc(c.id)}" data-scale="1.55"></canvas>
+          <span class="code">${esc(c.code)}</span>
+        </div>
+        <div class="tile-body">
           <h3>${esc(c.name)}</h3>
           <span class="tile-tag">${esc(c.tagline)}</span>
           <span class="tile-topics">${esc(topics)}</span>
           <span class="tile-meta">${esc(c.level)}, about ${c.hours} hours, ${(c.questions || []).length}-question test</span>
           ${status}
-        </span>
+        </div>
       </a>`;
   }
 
-  // kartik wants the homepage light with dark text, so pin the light theme while it is shown.
-  let pinnedLight = false;
-  function forceLight() {
-    const root = document.documentElement;
-    if (!root.dataset.theme) { root.dataset.theme = "light"; pinnedLight = true; }
+  // "How it works" is pinned while you scroll through it; show the step that matches the scroll position.
+  // This does not depend on js/fx.js, so the steps still change if the 3D scene is unavailable.
+  function wireJourney() {
+    const track = document.querySelector(".journey-track");
+    if (!track) return;
+    const stage = track.querySelector(".journey");
+    const count = track.querySelector(".journey-idx b");
+    // How far the pinned section has been scrolled through, 0 to 1. Stays 0 where it is not pinned (phones, reduced motion).
+    const progress = () => {
+      const r = track.getBoundingClientRect(), span = r.height - innerHeight;
+      return span < innerHeight * 0.5 ? 0 : Math.min(1, Math.max(0, -r.top / span));
+    };
+    const update = () => {
+      if (!track.isConnected) { window.removeEventListener("scroll", update); window.removeEventListener("resize", update); return; }
+      const step = Math.min(3, Math.floor(progress() * 4 + 0.22));
+      if (stage.dataset.active !== String(step)) { stage.dataset.active = step; count.textContent = "0" + (step + 1); }
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
-  window.addEventListener("hashchange", () => {
-    const onHome = (location.hash.replace(/^#/, "").split("?")[0].replace(/\/+$/, "") || "/") === "/";
-    if (!onHome && pinnedLight) { delete document.documentElement.dataset.theme; pinnedLight = false; }
-  });
 
   async function render() {
     document.title = "CS Study Desk";
@@ -96,26 +111,28 @@ window.HomePage = (() => {
     const totalResources = COURSES.reduce((n, c) => n + (c.resources || []).length, 0);
 
     const intro = user
-      ? `<h1 class="h-title">Welcome back, ${firstName(user)}.</h1>
+      ? `<h1 class="h-title" id="h-title">Welcome back, <em>${firstName(user)}</em>.</h1>
          <p class="h-lede">${progress && progress.testsTaken
             ? `You've taken ${progress.testsTaken} test${progress.testsTaken === 1 ? "" : "s"} across ${progress.coursesAttempted} of ${COURSES.length} courses. Your average best score is ${progress.averageBestPercent}%.`
             : "You haven't taken a test yet. Warm up with a sample question, then pick a course."}</p>
          <div class="row"><a class="btn" href="#/courses">Continue learning</a><a class="btn ghost" href="#/progress">See my progress</a></div>`
-      : `<h1 class="h-title">Learn computer science.<br>Then test what stuck.</h1>
-         <p class="h-lede">${COURSES.length} courses, ${totalResources} of the best free resources on the web, and ${totalQuestions} test questions with an explanation for every answer. Try a question now.</p>
+      : `<h1 class="h-title" id="h-title">Learn computer science. Then <em>test</em> what stuck.</h1>
+         <p class="h-lede">${COURSES.length} courses, ${totalResources} of the best free resources on the web, and ${totalQuestions} test questions with an explanation for every answer. Try one now.</p>
          <div class="row"><a class="btn" href="#/courses">Browse courses</a><a class="btn ghost" href="#/signup">Create a free account</a></div>`;
 
-    forceLight();
     app.innerHTML = `<div class="home">
-      <section class="h-hero">
-        <div class="h-intro">
-          ${intro}
-          <form class="searchbar h-search" id="home-search" role="search">
-            <input type="search" name="q" placeholder="Search any topic, like binary search tree" aria-label="Search learning resources" maxlength="100" required>
-            <button class="btn" type="submit">Search</button>
-          </form>
+      <section class="stage" aria-labelledby="h-title">
+        <canvas class="stage-canvas" data-fx="stage" aria-hidden="true"></canvas>
+        <div class="stage-in">
+          <div class="h-intro">
+            ${intro}
+            <form class="searchbar h-search" id="home-search" role="search">
+              <input type="search" name="q" placeholder="Search any topic, like binary search tree" aria-label="Search learning resources" maxlength="100" required>
+              <button class="btn" type="submit">Search</button>
+            </form>
+          </div>
+          <div class="try-holder" aria-label="Try a test question">${tryCard(pickQuestion())}</div>
         </div>
-        <div class="try-holder" aria-label="Try a test question">${tryCard(pickQuestion())}</div>
       </section>
 
       <section class="h-courses" aria-labelledby="h-courses-title">
@@ -123,24 +140,30 @@ window.HomePage = (() => {
         <div class="tiles">${COURSES.map(c => courseTile(c, progress, user)).join("")}</div>
       </section>
 
-      <section class="h-how" aria-labelledby="h-how-title">
-        <h2 id="h-how-title">How it works</h2>
-        <ol class="path">
-          <li><span class="path-n">1</span><h3>Study</h3><p>Pick a course and work through a short list of trusted free courses, books and guides.</p></li>
-          <li><span class="path-n">2</span><h3>Test yourself</h3><p>Answer the course test and see why each answer is right or wrong straight away.</p></li>
-          <li><span class="path-n">3</span><h3>Track it</h3><p>Log in and your best and latest score for every course is saved.</p></li>
-          <li><span class="path-n">4</span><h3>Go further</h3><p>Search videos, articles and books on any topic, or ask the chatbot about your own notes.</p></li>
-        </ol>
+      <section class="journey-track" aria-labelledby="h-how-title">
+        <div class="journey" data-active="0">
+          <canvas data-fx="journey" aria-hidden="true"></canvas>
+          <h2 id="h-how-title">How it works</h2>
+          <ol class="path">
+            <li><h3>Study</h3><p>Pick a course and work through a short list of trusted free courses, books and guides.</p></li>
+            <li><h3>Test yourself</h3><p>Answer the course test and see why each answer is right or wrong straight away.</p></li>
+            <li><h3>Track it</h3><p>Log in and your best and latest score for every course is saved.</p></li>
+            <li><h3>Go further</h3><p>Search videos, articles and books on any topic, or ask the chatbot about your own notes.</p></li>
+          </ol>
+          <div class="journey-idx" aria-hidden="true"><span></span><b>01</b><span></span><i>04</i></div>
+        </div>
       </section>
 
       ${user ? "" : `
       <section class="h-cta">
+        <canvas class="deco" data-fx="deco" data-place="cta" data-deco="mosaic2" aria-hidden="true"></canvas>
         <div><h2>Keep a record of every test</h2><p>Free account, takes under a minute.</p></div>
         <div class="row"><a class="btn" href="#/signup">Sign up free</a><a class="btn ghost" href="#/login">Log in</a></div>
       </section>`}
     </div>`;
 
     wireTry(app);
+    wireJourney();
     const form = document.getElementById("home-search");
     if (form) form.addEventListener("submit", e => {
       e.preventDefault();

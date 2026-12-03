@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Marked-up Notes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#FDFDFB;color:#17181A;font:16px/1.5 "Schibsted Grotesk",sans-serif}
+.bar{height:66px;display:flex;align-items:center;padding:0 72px;gap:30px;border-bottom:1.5px solid #17181A}
+.brand{font:800 21px "Schibsted Grotesk";margin-right:24px}
+.bar a{color:#4A4D52;font-weight:500;font-size:15px;padding:2px 6px}.bar a.on{color:#17181A;background:#FFE64A}
+.bar .sp{flex:1}.bar .cta{background:#17181A;color:#fff;padding:8px 16px;border-radius:6px;font-weight:600}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;padding:64px 72px 0;align-items:start}
+h1{font:800 62px/1.04 "Schibsted Grotesk";letter-spacing:-.035em;margin-bottom:22px}
+h1 mark{background:linear-gradient(#FFE64A,#FFE64A) 0 78%/100% 46% no-repeat;color:inherit}
+.lede{font-size:19px;color:#4A4D52;max-width:30em;margin-bottom:28px}
+.search{display:flex;gap:10px;margin-bottom:18px}
+.search div{flex:1;border:1.5px solid #17181A;border-radius:6px;padding:14px 16px;color:#85888E;background:#fff}
+.btn{background:#17181A;color:#fff;border-radius:6px;padding:14px 22px;font-weight:600}
+.btn.g{background:#fff;color:#17181A;border:1.5px solid #17181A}
+.row{display:flex;gap:12px}
+.q{background:#fff;border:1.5px solid #17181A;padding:28px;border-radius:4px}
+.q .top{display:flex;justify-content:space-between;margin-bottom:18px;font-size:14px;color:#4A4D52}
+.q h2{font:600 25px/1.3 "Schibsted Grotesk";margin-bottom:20px}
+.o{display:flex;gap:14px;padding:12px 10px;border-top:1px solid #D9DAD6;font-size:17px}
+.o b{font:500 13px/1.9 "JetBrains Mono";color:#85888E}
+.o.ok{background:#B9F5C9}.why{margin-top:14px;font-size:15px;color:#4A4D52}.why mark{background:#FFB8DC;color:#17181A}
+.list{margin:50px 72px 0}
+.list h3{font:600 24px "Schibsted Grotesk";margin-bottom:10px}
+.r{display:grid;grid-template-columns:90px 1.2fr 1.6fr 220px;gap:24px;align-items:baseline;border-top:1.5px solid #17181A;padding:16px 0}
+.r i{font:500 13px "JetBrains Mono";font-style:normal}.r b{font:600 19px "Schibsted Grotesk"}.r span{color:#4A4D52}.r em{font:400 12px "JetBrains Mono";font-style:normal;color:#4A4D52;text-align:right}
+</style></head><body>
+<div class="bar"><span class="brand">CS Study Desk</span><a class="on">Home</a><a>Courses</a><a>Search</a><span class="sp"></span><a>Log in</a><span class="cta">Sign up</span></div>
+<div class="hero">
+  <div>
+    <h1>Learn computer science. Then <mark>test what stuck.</mark></h1>
+    <p class="lede">4 courses, 16 of the best free resources on the web, and 32 test questions with an explanation for every answer.</p>
+    <div class="search"><div>Search any topic, like binary search tree</div><span class="btn">Search</span></div>
+    <div class="row"><span class="btn">Browse courses</span><span class="btn g">Create a free account</span></div>
+  </div>
+  <div class="q">
+    <div class="top"><span>DSA · Data Structures and Algorithms</span><span>Another question</span></div>
+    <h2>Which traversal of a binary search tree visits the keys in sorted order?</h2>
+    <div class="o"><b>A</b>Preorder</div><div class="o ok"><b>B</b>Inorder</div><div class="o"><b>C</b>Postorder</div><div class="o"><b>D</b>Level order</div>
+    <p class="why">Inorder visits left subtree, node, right subtree. In a BST <mark>everything on the left is smaller</mark>.</p>
+  </div>
+</div>
+<div class="list">
+  <h3>Courses</h3>
+  <div class="r"><i>DSA</i><b>Data Structures and Algorithms</b><span>Arrays to graphs, and how to reason about speed.</span><em>60 h · 8 questions</em></div>
+  <div class="r"><i>OOP</i><b>Object-Oriented Programming</b><span>Design programs as objects that work together.</span><em>30 h · 8 questions</em></div>
+  <div class="r"><i>JAVA</i><b>Java</b><span>The language, from syntax to collections and streams.</span><em>8 questions</em></div>
+</div>
+</body></html>

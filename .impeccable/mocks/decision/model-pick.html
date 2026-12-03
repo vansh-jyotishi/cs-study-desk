@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The Answer Sheet</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;800&family=Martian+Mono:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#fff;color:#1F2328;font:16px/1.5 "Schibsted Grotesk",sans-serif}
+.bar{height:66px;display:flex;align-items:center;padding:0 72px;gap:34px;border-bottom:3px solid #D6246E}
+.brand{font:800 21px "Schibsted Grotesk";margin-right:20px}
+.bar a{color:#555B63;font-weight:500;font-size:15px}.bar a.on{color:#D6246E}
+.bar .sp{flex:1}.bar .cta{background:#D6246E;color:#fff;padding:8px 16px;border-radius:999px;font-weight:600}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;padding:60px 72px 0;align-items:start}
+h1{font:800 60px/1.03 "Schibsted Grotesk";letter-spacing:-.035em;margin-bottom:22px}
+.lede{font-size:19px;color:#555B63;max-width:30em;margin-bottom:28px}
+.search{display:flex;gap:10px;margin-bottom:18px}
+.search div{flex:1;border:1.5px solid #D6246E;border-radius:4px;padding:14px 16px;color:#8A8F96}
+.btn{background:#1F2328;color:#fff;border-radius:4px;padding:14px 22px;font-weight:600}
+.btn.g{background:#fff;color:#1F2328;border:1.5px solid #1F2328}
+.row{display:flex;gap:12px}
+.sheet{border:1.5px solid #D6246E;background:#FBE9F1;padding:0}
+.sheet .hd{display:flex;border-bottom:1.5px solid #D6246E;font:500 12px "Martian Mono";color:#D6246E}
+.sheet .hd span{padding:10px 14px;border-right:1.5px solid #D6246E}.sheet .hd span:last-child{border:0;margin-left:auto}
+.sheet .bd{background:#fff;margin:16px;padding:24px;border:1px solid #F0B9D0}
+.sheet h2{font:600 24px/1.28 "Schibsted Grotesk";margin-bottom:22px}
+.o{display:flex;align-items:center;gap:16px;padding:11px 0;border-top:1px solid #F0B9D0;font-size:17px}
+.bub{width:30px;height:30px;border-radius:50%;border:1.5px solid #D6246E;color:#D6246E;font:500 13px/27px "Martian Mono";text-align:center;flex:none}
+.bub.f{background:#1F2328;border-color:#1F2328;color:#fff}
+.ok{margin-left:auto;font:500 12px "Martian Mono";color:#1E7B4C}
+.list{margin:46px 72px 0}
+.list h3{font:600 24px "Schibsted Grotesk";margin-bottom:10px}
+.r{display:grid;grid-template-columns:120px 1.2fr 1.6fr 220px;gap:24px;align-items:center;border-top:1.5px solid #D6246E;padding:15px 0}
+.r:last-child{border-bottom:1.5px solid #D6246E}
+.code{display:flex;gap:3px}.code i{font:500 13px/26px "Martian Mono";font-style:normal;width:24px;height:28px;border:1.5px solid #D6246E;text-align:center}
+.r b{font:600 19px "Schibsted Grotesk"}.r span{color:#555B63}.r em{font:400 12px "Martian Mono";font-style:normal;color:#555B63;text-align:right}
+</style></head><body>
+<div class="bar"><span class="brand">CS Study Desk</span><a class="on">Home</a><a>Courses</a><a>Search</a><span class="sp"></span><a>Log in</a><span class="cta">Sign up</span></div>
+<div class="hero">
+  <div>
+    <h1>Learn computer science. Then test what stuck.</h1>
+    <p class="lede">4 courses, 16 of the best free resources on the web, and 32 test questions with an explanation for every answer.</p>
+    <div class="search"><div>Search any topic, like binary search tree</div><span class="btn">Search</span></div>
+    <div class="row"><span class="btn">Browse courses</span><span class="btn g">Create a free account</span></div>
+  </div>
+  <div class="sheet">
+    <div class="hd"><span>DSA</span><span>QUESTION 3 OF 8</span><span>Another question</span></div>
+    <div class="bd">
+      <h2>Which traversal of a binary search tree visits the keys in sorted order?</h2>
+      <div class="o"><span class="bub">A</span>Preorder</div>
+      <div class="o"><span class="bub f">B</span>Inorder<span class="ok">CORRECT</span></div>
+      <div class="o"><span class="bub">C</span>Postorder</div>
+      <div class="o"><span class="bub">D</span>Level order</div>
+    </div>
+  </div>
+</div>
+<div class="list">
+  <h3>Courses</h3>
+  <div class="r"><span class="code"><i>D</i><i>S</i><i>A</i></span><b>Data Structures and Algorithms</b><span>Arrays to graphs, and how to reason about speed.</span><em>60 h · 8 questions</em></div>
+  <div class="r"><span class="code"><i>O</i><i>O</i><i>P</i></span><b>Object-Oriented Programming</b><span>Design programs as objects that work together.</span><em>30 h · 8 questions</em></div>
+  <div class="r"><span class="code"><i>J</i><i>A</i><i>V</i><i>A</i></span><b>Java</b><span>The language, from syntax to collections and streams.</span><em>8 questions</em></div>
+</div>
+</body></html>

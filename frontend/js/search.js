@@ -36,7 +36,7 @@ function resultCard(r) {
     <a class="result ${r.thumbnail ? "has-thumb" : ""}" href="${esc(r.url)}" target="_blank" rel="noopener">
       ${r.thumbnail ? `<img src="${esc(r.thumbnail)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}
       <span class="result-body">
-        <span class="result-title">${esc(r.title)} ↗</span>
+        <span class="result-title">${esc(r.title)}</span>
         ${r.description ? `<span class="result-desc">${esc(r.description)}</span>` : ""}
         <span class="result-meta">${esc(r.source)}${r.meta ? " · " + esc(r.meta) : ""}</span>
       </span>
@@ -52,9 +52,9 @@ async function renderSearch(query) {
 
   app.innerHTML = `
     <div class="stack-lg page">
-      <div class="stack">
-        <span class="eyebrow">${firstTime ? "Welcome, " + esc(String(user.name).trim().split(/\s+/)[0]) : "Resource search"}</span>
-        <h1>${firstTime ? "Start your search." : "Search learning resources"}</h1>
+      <div class="stack page-head">
+        <canvas class="deco" data-fx="deco" data-place="search" data-deco="planet" aria-hidden="true"></canvas>
+        <h1>${firstTime ? `Start your search, <em>${esc(String(user.name).trim().split(/\s+/)[0])}</em>.` : "Search learning <em>resources</em>"}</h1>
         <p class="lede">${firstTime
           ? "Type any computer science topic and get videos, articles, books and answers in one place. Set your preferences below and they'll be remembered."
           : "One search across explanations, videos, articles, books, Q&A and code."}</p>

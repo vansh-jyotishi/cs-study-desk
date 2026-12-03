@@ -1,0 +1,133 @@
+{
+  "title": "Choose the look for CS Study Desk",
+  "question": "The roll assigned The Lending Desk. Keep it, take an alternate, or re-roll. Every option keeps all pages and features working exactly as they do now.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "The Lending Desk",
+      "kicker": "THE ROLL",
+      "lineage": "college library spine labels and date-due slips",
+      "thesis": "Every course is a book on the shelf: a spine colour, a shelf mark, and a slip stamped each time you take its test.",
+      "palette": ["#EAF2EC", "#FFFFFF", "#12372A", "#5A35C8", "#2456D6", "#C2541B"],
+      "materials": ["buckram spine colours", "violet date-stamp ink", "pale green slip stock"],
+      "viewport": "Bottle-green top bar with standard nav; left, the heading, search and actions; right, a live test question; below, the four courses as a shelf of rows, each led by its coloured spine block and shelf mark.",
+      "risk": "The library idea must stay in labels and stamps; pushed further it becomes a costume.",
+      "raised": [
+        { "from": "challenger-timetable", "raise": "Rank is carried by weight, case and rule, so the whole site runs on four type sizes." },
+        { "from": "challenger-transit", "raise": "One hue per course, used everywhere that course appears, and the open course is the strongest colour on the page." },
+        { "from": "challenger-boarding", "raise": "A new best score keeps its fresh stamp on the progress slip until you have seen it." },
+        { "from": "challenger-manual", "raise": "A course page gives its spine colour a whole region at full strength, not a thin accent." }
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html"
+    },
+    {
+      "id": "model-pick",
+      "label": "The Answer Sheet",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "OMR answer sheets and printed question papers",
+      "thesis": "The test looks like the sheet every student has filled in: lettered bubbles, boxed numbers, one printing ink.",
+      "palette": ["#FFFFFF", "#FBE9F1", "#D6246E", "#1F2328", "#1E7B4C"],
+      "materials": ["magenta form ink", "pencil graphite fills", "boxed number fields"],
+      "viewport": "White sheet with a magenta ruled top bar; a test question with A to D bubbles sits beside the heading and search; courses listed below in ruled form rows with boxed codes.",
+      "risk": "The most familiar idea for a test site, and exam-form pink can feel like pressure rather than study.",
+      "html": ".impeccable/mocks/decision/model-pick.html"
+    },
+    {
+      "id": "challenger-manual",
+      "label": "Tabbed Manual",
+      "verdict": "declined",
+      "lineage": "boxed-software reference manuals with tabbed dividers",
+      "thesis": "Each course is a tabbed section with its own full-strength divider colour.",
+      "palette": ["#E8A20C", "#1F8A70", "#2B3FBF", "#F4F4EE"],
+      "materials": ["milk acetate leaves", "coloured divider board"],
+      "viewport": "A stepped tab rail down the right edge, one tab per course, the open course colouring the whole page behind a white leaf.",
+      "case": "Today's students never used boxed manuals, and tinted leaves cut against the light-background, dark-text commitment.",
+      "kept": "A course's colour owning a whole region at full strength.",
+      "risk": "Readability drops when text sits on tinted layers.",
+      "hero": "https://impeccable.style/worlds/cards/rw-manual-acetate-tab-board-hero.webp"
+    },
+    {
+      "id": "challenger-timetable",
+      "label": "Pocket Timetable",
+      "verdict": "declined",
+      "lineage": "1970s pocket airline timetables",
+      "thesis": "Everything set at one type size, rank carried by weight and rule.",
+      "palette": ["#E3A72F", "#2F3A44", "#F3EEDD", "#D2401F"],
+      "materials": ["goldenrod stock", "tinted glass slides"],
+      "viewport": "Raked slides of course columns lying on a goldenrod bed.",
+      "case": "Slanted containers and a single type size make long study text and test questions harder to read.",
+      "kept": "Rank by weight, case and rule instead of many type sizes.",
+      "risk": "Novelty over legibility.",
+      "hero": "https://impeccable.style/worlds/cards/rw-timetable-slide-rack-hero.webp"
+    },
+    {
+      "id": "challenger-transit",
+      "label": "Midnight Transit Diagram",
+      "verdict": "declined",
+      "lineage": "enamel metro maps",
+      "thesis": "Courses as coloured lines, topics as stations.",
+      "palette": ["#0E1B3D", "#E23B2E", "#2F6FE4", "#F2A91C", "#2E9E5B"],
+      "materials": ["midnight enamel", "porcelain station ticks"],
+      "viewport": "A dark route map of the four courses with interchange circles.",
+      "case": "It needs a dark ground, which the light-background commitment rules out, and topics here are lists, not routes.",
+      "kept": "One disciplined hue per course, the chosen one brightest.",
+      "risk": "A map the content cannot honestly fill.",
+      "hero": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-midnight-transit-diagram-hero.webp"
+    },
+    {
+      "id": "challenger-boarding",
+      "label": "Boarding Pass and Gate Board",
+      "verdict": "declined",
+      "lineage": "boarding passes and departure boards",
+      "thesis": "Progress as a board that re-ranks in place.",
+      "palette": ["#F5F5F2", "#15181C", "#F2C200"],
+      "materials": ["segmented pass", "tabular board rows"],
+      "viewport": "A ranked board of courses by last test date beside a pass-shaped score card.",
+      "case": "Nothing in the product departs or re-ranks live, so the board would dramatise data that does not move.",
+      "kept": "A changed row holds its mark until it has been noticed.",
+      "risk": "Travel metaphor with no travel.",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-boarding-pass-and-gate-board-hero.webp"
+    },
+    {
+      "id": "challenger-feed",
+      "label": "Vertical Feed",
+      "verdict": "declined",
+      "lineage": "full-screen vertical video feeds",
+      "thesis": "One question owns the whole screen, the next is one flick away.",
+      "palette": ["#0B0B0C", "#FFFFFF", "#FE2C55"],
+      "materials": ["full-bleed media", "bottom scrim"],
+      "viewport": "A single test question filling the viewport with action glyphs on the right.",
+      "case": "Works for the test alone; search, courses, progress and chat have no place in a one-item feed.",
+      "kept": "The test question as the only thing on screen while you answer it.",
+      "risk": "Trades study for scrolling.",
+      "hero": "https://impeccable.style/worlds/cards/pop-culture-shelf-vertical-video-feed-surface-hero.webp"
+    },
+    {
+      "id": "challenger-specimen",
+      "label": "Type Specimen",
+      "verdict": "declined",
+      "lineage": "interactive variable-font specimens",
+      "thesis": "Huge letterforms against tiny labels.",
+      "palette": ["#FAFAF7", "#0E0E0E", "#FF4F1A"],
+      "materials": ["paper white", "ink black"],
+      "viewport": "A giant course code filling the screen with a slider beneath.",
+      "case": "A specimen is about the typeface; students come for courses, tests and scores.",
+      "kept": "Scale contrast between one large figure and small data labels, used for the test score.",
+      "risk": "Style with no subject.",
+      "hero": "https://impeccable.style/worlds/cards/variable-font-specimen-hero.webp"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code" },
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "The clean learning-site layout students already know, executed carefully.",
+    "palette": ["#FFFFFF", "#F6F7F9", "#111827", "#2563EB"],
+    "materials": ["white cards", "soft grey panels", "one blue accent"],
+    "viewport": "White top bar, centred heading and search, then a grid of four equal course cards.",
+    "risk": "Hard to tell apart from any other learning site, by design.",
+    "html": ".impeccable/mocks/decision/canon.html"
+  },
+  "steer": true
+}

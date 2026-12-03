@@ -1,0 +1,292 @@
+CS STUDY DESK (Student Learning Platform) - FULL PROJECT CONTEXT
+================================================================
+Written 3 Dec 2026 from the code in this folder. No passwords, keys or
+secrets are in this file. Real values live only in .env (local) and in the
+Render dashboard (live).
+
+
+1. WHAT IT IS
+-------------
+A website where students learn computer science from curated free resources,
+take a test for each course, and track their scores after logging in.
+
+Built-in courses (content lives in frontend/js/courses.js):
+  - Data Structures and Algorithms   (id: dsa)
+  - Object-Oriented Programming      (id: oop)
+  - Java                             (id: java)
+  - Java Backend                     (id: java-backend)
+Plus AI-generated courses that any logged-in student can create; these are
+shared and visible to everyone, including visitors who are not logged in.
+
+Design (redesigned 3 Dec 2026): the whole site is dark with light text: a
+near-black base, glassy panels, a floating glass pill menu, a white pill as the
+main button, and soft "aurora" gradients in dusky colours (cream, rose, ember,
+wine, plum, indigo, navy, teal) with film grain inside the colour. The aurora
+is an arch across the top of every page, a band behind the row of built-in
+course cards and behind the footer wordmark, and a glow behind 3D objects.
+The homepage hero, the "How it works" scroll section, course headers, the
+generate panel and the login panel carry decorative 3D canvas scenes (warped
+grid, floating data structures).
+All colours live in the "palette" block at the top of frontend/css/site.css;
+the 3D scenes read the same values. See PRODUCT.md and DESIGN.md.
+The menu is written in a different order at 980px and narrower (account
+buttons before page links) so the Tab key follows the two-row layout. The
+items, their ids and what they do are the same at every width.
+No admin panel: resources come from public-API search, not from manual entry.
+
+
+2. FEATURES
+-----------
+- Accounts: sign up, log in, stay logged in for 7 days (signed token).
+- Courses page: the 4 built-in courses, all AI-generated courses, and a
+  "Generate your own course" form.
+- Course page: topics and study resources; AI courses show 6 lessons you can
+  tick off, each with real links.
+- Course test: multiple-choice, instant feedback, score saved to the account.
+- Progress page: best and latest score per course, plus totals.
+- Resource search: one search across Wikipedia, YouTube, DEV Community,
+  Open Library, Stack Overflow and GitHub, grouped by type (concept, video,
+  article, book, Q&A, code). Type-ahead suggestions, saved preferences
+  (result types, level) and recent searches. New logins land on a
+  "Start your search" page.
+- Study chatbot (logged-in only): ask questions, upload notes/PDFs (up to
+  5 MB each, 5 files at a time) and ask about them. Powered by Groq.
+- AI course generator: type a topic + level (+ optional goal); the backend
+  builds a course in about 10 to 30 seconds.
+
+
+3. PAGES (hash routes in the frontend)
+--------------------------------------
+  #/                      Homepage: hero, course tracks, courses, how it works
+  #/courses               All courses + AI courses + generate form
+  #/courses/<id>          One course
+  #/courses/<id>/test     The course test
+  #/search?q=...          Resource search
+  #/chat                  Study chatbot (login required)
+  #/signup, #/login       Account pages
+  #/progress              The student's results
+
+
+4. HOW IT WORKS
+---------------
+Architecture:
+
+  Browser --> Frontend (static HTML/CSS/JS) --/api--> Backend (Spring Boot) --> MySQL-compatible DB
+                                                         |
+                                                         +--> Groq API (chatbot, course generator)
+                                                         +--> Wikipedia, YouTube, DEV, Open Library,
+                                                              Stack Overflow, GitHub (search)
+                                                         +--> generated-courses.json (file on disk)
+
+4.1 Frontend (folder: frontend/)
+  Plain HTML, CSS and JavaScript, no build step. Single page app with hash
+  routes.
+    index.html          the one HTML page
+    js/config.js        decides where the API is (see 6.3)
+    js/api.js           small wrapper around the backend REST API
+    js/app.js           router, pages, login/signup, tests, progress
+    js/home.js          homepage
+    js/courses.js       the 4 built-in courses: topics, resources, test questions
+    js/search.js        search page, preferences, suggestions
+    js/chat.js          chatbot page (conversation kept only while the tab is open)
+    js/fx.js            decorative 3D canvas scenes only (no app logic, no library)
+    css/site.css        all styling (one file; replaced styles/minimal/home.css)
+    index.html loads css and js with ?v=<date>; bump it when you change them
+    so returning visitors don't keep old cached files.
+    Dockerfile + nginx.conf   used only for the local Docker setup (Nginx
+                              serves the site and forwards /api to the backend)
+  Tests are marked in the browser and the browser sends the score to the
+  backend (fine for self-study; a determined student could fake a score).
+
+4.2 Backend (folder: backend/)
+  Java 17, Spring Boot 3.4.1, Maven (wrapper mvnw / mvnw.cmd), version 0.4.0.
+  Main libraries: spring-boot-starter-web, data-jpa, validation,
+  spring-security-crypto (BCrypt), PDFBox (reading PDFs), mysql-connector-j,
+  H2 (tests only).
+  Packages under com.studentlearning.platform:
+    auth/         register, login, me; HMAC-SHA256 signed tokens, 7 days
+    user/         User entity + repository (the only DB table)
+    progress/     record test attempts, return results per course
+    preferences/  search preferences and recent searches (max 8)
+    search/       calls the 6 public sources in parallel, 6 results each,
+                  caches results in memory for 30 minutes (max 500 entries)
+    chat/         Groq client (rotates across several keys, retries on rate
+                  limit), uploaded file text extraction, chunking and matching
+    generated/    AI course generator + JSON file store
+    config/       CORS (allowed origins "*")
+    common/       error handling helpers
+  Hibernate creates/updates the users table automatically (ddl-auto=update).
+
+4.3 Data
+  Database: ONE table, "users":
+    id                  primary key
+    name, email         email unique, stored lowercase
+    password_hash       BCrypt hash (plain password never stored)
+    created_at, last_login_at
+    performance         JSON text: per-course attempts, best, latest, last time
+    preferences         JSON text: search types, level, recent searches
+    lesson_progress     JSON text: ticked lessons in AI-generated courses
+  No sessions table (tokens are self-contained).
+
+  Not in the database:
+    - Built-in course content: in frontend/js/courses.js.
+    - AI-generated courses: one shared JSON file, generated-courses.json
+      (path set by COURSES_FILE, default data/generated-courses.json; in the
+      Docker image that is /app/data/generated-courses.json).
+    - Chatbot uploaded files: in backend memory only, per student, gone when
+      the backend restarts.
+    - Chat conversation: in the browser tab only.
+
+4.4 AI features
+  Chatbot: Groq, model from GROQ_MODEL (default llama-3.3-70b-versatile).
+    Sends the last 12 messages (each cut to 4000 characters). If "use
+    documents" is on, uploaded files are split into ~1200-character chunks and
+    the 6 best-matching chunks are sent with the question. Scanned PDFs
+    (images of pages) cannot be read.
+  Course generator: asks Groq for a description, 6 lessons and 8 test
+    questions (4 options each). Links are NOT asked from the AI (it invents
+    URLs); instead the backend runs the resource search for each lesson and
+    attaches up to 3 real links. Limits: 5 courses per student, 200 total.
+    Same topic + level opens the existing course. Only the creator can delete
+    a course. AI content is not reviewed by a person and can be wrong.
+
+4.5 API (send the token as "Authorization: Bearer <token>")
+  POST   /api/auth/register                      no login
+  POST   /api/auth/login                         no login
+  GET    /api/auth/me                            login
+  GET    /api/progress                           login
+  POST   /api/progress/attempts                  login   {courseId, score, total}
+  GET    /api/search?q=&types=&level=            no login
+  GET    /api/search/suggest?q=                  no login
+  GET/PUT /api/preferences                       login
+  DELETE /api/preferences/recent                 login
+  GET    /api/generated-courses                  no login
+  POST   /api/generated-courses                  login   {topic, level, goal}
+  DELETE /api/generated-courses/{id}             login (creator only)
+  GET    /api/generated-courses/lessons          login
+  PUT    /api/generated-courses/{id}/lessons/{n} login   {done}
+  POST   /api/chat                               login
+  GET/POST /api/chat/documents                   login (upload field "file")
+  DELETE /api/chat/documents/{id}                login
+
+
+5. FOLDER STRUCTURE
+-------------------
+studentLearningPlateform/
+  .env                  real secrets for local Docker (NEVER commit; in .gitignore)
+  .env.example          template with the variable names
+  .gitignore, .gitattributes
+  docker-compose.yml    local setup: database + backend + frontend
+  README.md             developer guide
+  PROJECT_CONTEXT.txt   this file
+  backend/              Spring Boot app (Dockerfile, pom.xml, mvnw, src/main, src/test)
+  frontend/             static site (index.html, css/, js/, Dockerfile, nginx.conf)
+  deploy/aws/           AWS deploy kit (NOT in use, see 8)
+
+
+6. LIVE DEPLOYMENT (Render + TiDB Cloud)
+----------------------------------------
+Code: GitHub repo vansh-jyotishi/cs-study-desk. You push changes yourself;
+Render redeploys from the repo.
+
+6.1 Backend: Render Web Service (Docker), free tier
+  Name:            cs-study-desk
+  Root Directory:  backend
+  Dockerfile:      ./Dockerfile  (two stages: Maven build, then Java 17 JRE)
+  Port:            8080
+  Address:         https://cs-study-desk.onrender.com  (believed; confirm in
+                   the Render dashboard)
+  Free tier sleeps after 15 minutes with no visits; the first request after
+  that can take about a minute.
+
+6.2 Frontend: Render Static Site, free
+  Name:              cs-study-desk-1
+  Root Directory:    (empty)
+  Build Command:     (empty)
+  Publish Directory: frontend
+  Address:           https://cs-study-desk-1.onrender.com  (believed; confirm)
+
+6.3 How the frontend finds the backend: frontend/js/config.js
+  RENDER_BACKEND_URL = "https://cs-study-desk.onrender.com"
+    - opened from disk (file://)       -> http://localhost:8080/api
+    - localhost / home network (Docker) -> /api through Nginx
+    - anywhere else (Render site)      -> RENDER_BACKEND_URL + "/api"
+  If the backend address changes, change only that one line and push.
+
+6.4 Database: TiDB Cloud Starter (free, MySQL-compatible)
+  Region AWS Singapore (ap-southeast-1), port 4000, TLS required.
+  Database name: student_learning (created automatically).
+  Connection string shape (host hidden):
+    jdbc:mysql://<TIDB_HOST>:4000/student_learning?createDatabaseIfNotExist=true&sslMode=VERIFY_IDENTITY
+
+6.5 Backend environment variables on Render (names only)
+  DB_URL           JDBC URL above
+  DB_USERNAME      TiDB user
+  DB_PASSWORD      TiDB password
+  AUTH_SECRET      long random text that signs login tokens (if empty, everyone
+                   is logged out on every restart)
+  GROQ_API_KEYS    one or more Groq keys, comma-separated
+  GROQ_MODEL       e.g. llama-3.3-70b-versatile
+  YOUTUBE_API_KEY  optional; without it search has no video results
+  (also supported but not required: COURSES_FILE, GROQ_BASE_URL)
+
+6.6 Important caveat on Render free
+  AI-generated courses are saved in generated-courses.json on the backend's
+  own disk. Render free web services have no persistent disk, so this file is
+  WIPED on every redeploy or restart (including waking from sleep after a
+  restart). Accounts, scores and preferences are safe in TiDB. Students'
+  ticked lessons stay in the DB, but the courses they refer to disappear.
+  Uploaded chatbot files are also lost on restart (by design).
+  Fix options for later: store generated courses in the database, or use a
+  paid Render persistent disk.
+
+
+7. RUN LOCALLY WITH DOCKER
+--------------------------
+Needs Docker Desktop installed and running ("Engine running").
+
+  cd studentLearningPlateform
+  copy .env.example .env        (then fill in your values)
+  docker compose up -d --build
+  open http://localhost:3000
+
+Three containers on a private network "slp-network":
+  slp-database  MySQL 8.0, data in volume mysql-data (not exposed)
+  slp-backend   Spring Boot, AI courses in volume course-data at /app/data
+                (not exposed)
+  slp-frontend  Nginx on port FRONTEND_PORT (default 3000), forwards /api
+
+Local .env variable names:
+  MYSQL_ROOT_PASSWORD, MYSQL_DATABASE, MYSQL_USER, MYSQL_PASSWORD,
+  AUTH_SECRET, GROQ_API_KEYS, GROQ_MODEL, YOUTUBE_API_KEY, FRONTEND_PORT
+
+Useful commands:
+  docker compose ps                  status
+  docker compose logs -f backend     backend logs
+  docker compose down                stop (data kept)
+  docker compose down -v             stop and DELETE database + AI courses
+  docker compose up -d --build       rebuild after changes
+
+Without Docker: Java 17+ and MySQL 8 on localhost:3306, then
+  cd backend ; .\mvnw.cmd spring-boot:run
+and open frontend/index.html directly.
+
+Tests: cd backend ; .\mvnw.cmd test   (uses in-memory H2, no MySQL needed)
+
+
+8. AWS DEPLOY KIT (NOT IN USE)
+------------------------------
+deploy/aws/ holds an earlier plan: one t3.small EC2 server in Mumbai running
+the same docker compose (AWS-DEPLOY.md, docker-compose.aws.yml,
+setup-server.sh, update.sh). The live site uses Render + TiDB instead.
+
+
+9. KNOWN LIMITS / NOT BUILT YET
+-------------------------------
+- No password reset.
+- Test scores are sent by the browser and could be faked.
+- AI courses lost on Render restart/redeploy (see 6.6).
+- Free Render backend cold start of about a minute.
+- Search limits from free APIs: YouTube ~100 searches/day, Stack Overflow
+  ~300 requests/day, GitHub ~10 searches/minute (30-minute cache helps).
+- Don't rename a built-in course id; saved scores are keyed by it.

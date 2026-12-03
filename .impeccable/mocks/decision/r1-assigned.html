@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Boxes and Arrows</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700;800&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#F5F7FB;color:#15171C;font:16px/1.5 "Hanken Grotesk",sans-serif}
+.bar{background:#1747D1;color:#fff;height:64px;display:flex;align-items:center;padding:0 72px;gap:8px}
+.brand{font:800 22px Gabarito;margin-right:36px;display:flex;align-items:center;gap:10px}
+.brand i{display:flex}.brand i b{width:11px;height:14px;border:2px solid #fff;margin-left:-2px}.brand i b:nth-child(2){background:#fff}
+.bar a{color:#D5DFFB;font-weight:500;font-size:15px;padding:8px 14px;border-radius:6px}.bar a.on{background:#fff;color:#1747D1;font-weight:600}
+.bar .sp{flex:1}.bar .cta{background:#15171C;color:#fff;padding:9px 16px;border-radius:6px;font-weight:600;margin-left:8px}
+.hero{display:grid;grid-template-columns:1fr 1.02fr;gap:72px;padding:60px 72px 0;align-items:start}
+h1{font:800 66px/.98 Gabarito;letter-spacing:-.025em;margin-bottom:22px}
+h1 em{font-style:normal;color:#1747D1}
+.lede{font-size:19px;color:#474D5A;max-width:29em;margin-bottom:28px}
+.search{display:flex;gap:10px;margin-bottom:16px}
+.search div{flex:1;background:#fff;border:1.5px solid #15171C;border-radius:8px;padding:14px 16px;color:#6B7280}
+.btn{background:#1747D1;color:#fff;border-radius:8px;padding:14px 22px;font-weight:600}
+.btn.k{background:#15171C}.btn.g{background:#fff;color:#15171C;border:1.5px solid #15171C}
+.row{display:flex;gap:12px}
+.q{background:#fff;border:1.5px solid #15171C;border-radius:14px;padding:26px 28px 24px}
+.q .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:14px;color:#474D5A}
+.q .top b{color:#1747D1;font:700 13px "JetBrains Mono";margin-right:8px}
+.q h2{font:700 27px/1.2 Gabarito;margin-bottom:20px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{border:1.5px solid #C9CFDB;border-radius:8px;padding:13px 14px;display:flex;gap:12px;font-size:16.5px}
+.opt b{font:500 14px/1.7 "JetBrains Mono";color:#6B7280}
+.opt.ok{border-color:#0E8A4F;background:#E3F5EB}.opt.ok b{color:#0E8A4F}
+.arr{margin-top:22px;display:flex;align-items:flex-end;gap:16px}
+.cells{display:flex}
+.cell{width:46px;text-align:center;font:400 11px "JetBrains Mono";color:#6B7280}
+.cell span{display:block;height:40px;border:1.5px solid #15171C;margin-left:-1.5px;margin-bottom:5px;font:700 16px/37px "JetBrains Mono"}
+.cell.y span{background:#0E8A4F;color:#fff}.cell.n span{background:repeating-linear-gradient(45deg,#fff 0 4px,#F6C9C9 4px 8px);color:#D42B2B}
+.cell.c span{background:#E3EAFD;box-shadow:inset 0 -5px 0 #1747D1}
+.arr p{font-size:14px;color:#474D5A;padding-bottom:22px}
+.sec{margin:50px 72px 0}
+.sec h3{font:700 26px Gabarito;margin-bottom:16px;display:flex;justify-content:space-between;align-items:baseline}
+.sec h3 span{font:600 15px "Hanken Grotesk";color:#1747D1}
+.list{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid #15171C;border-radius:14px;background:#fff;overflow:hidden}
+.c{padding:22px 22px 24px;border-left:1.5px solid #15171C}.c:first-child{border-left:0}
+.c svg{display:block;margin-bottom:16px}
+.c h4{font:700 20px/1.15 Gabarito;margin-bottom:8px}.c p{font-size:14.5px;color:#474D5A}
+.c em{display:block;font:400 12px "JetBrains Mono";font-style:normal;color:#6B7280;margin-top:12px}
+</style></head><body>
+<div class="bar"><span class="brand"><i><b></b><b></b><b></b></i>CS Study Desk</span><a class="on">Home</a><a>Courses</a><a>Search</a><span class="sp"></span><a>Log in</a><span class="cta">Sign up</span></div>
+<div class="hero">
+  <div>
+    <h1>Learn computer science. Then <em>test what stuck.</em></h1>
+    <p class="lede">4 courses, 16 of the best free resources on the web, and 32 test questions with an explanation for every answer.</p>
+    <div class="search"><div>Search any topic, like binary search tree</div><span class="btn k">Search</span></div>
+    <div class="row"><span class="btn">Browse courses</span><span class="btn g">Create a free account</span></div>
+  </div>
+  <div class="q">
+    <div class="top"><span><b>DSA</b>Data Structures and Algorithms</span><span>Another question</span></div>
+    <h2>Which traversal of a binary search tree visits the keys in sorted order?</h2>
+    <div class="opts"><div class="opt"><b>A</b>Preorder</div><div class="opt ok"><b>B</b>Inorder</div><div class="opt"><b>C</b>Postorder</div><div class="opt"><b>D</b>Level order</div></div>
+    <div class="arr">
+      <div class="cells"><div class="cell y"><span>✓</span>0</div><div class="cell y"><span>✓</span>1</div><div class="cell n"><span>✗</span>2</div><div class="cell y"><span>✓</span>3</div><div class="cell c"><span></span>4</div><div class="cell"><span></span>5</div><div class="cell"><span></span>6</div><div class="cell"><span></span>7</div></div>
+      <p>A test is an array of 8.<br>Every answer fills a cell.</p>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <h3>Courses <span>All courses</span></h3>
+  <div class="list">
+    <div class="c"><svg width="96" height="54" fill="none" stroke="#1747D1" stroke-width="2.5"><circle cx="48" cy="10" r="8"/><circle cx="22" cy="42" r="8"/><circle cx="74" cy="42" r="8"/><path d="M42 16 27 35M54 16l15 19"/></svg><h4>Data Structures and Algorithms</h4><p>Arrays to graphs, and how to reason about speed.</p><em>DSA · 60 h · 8 questions</em></div>
+    <div class="c"><svg width="96" height="54" fill="none" stroke="#7A35C9" stroke-width="2.5"><rect x="2" y="2" width="58" height="50" rx="3"/><path d="M2 18h58M2 34h58M12 26h28M12 43h36"/></svg><h4>Object-Oriented Programming</h4><p>Design programs as objects that work together.</p><em>OOP · 30 h · 8 questions</em></div>
+    <div class="c"><svg width="96" height="54" fill="none" stroke="#E06A00" stroke-width="2.5"><rect x="2" y="2" width="56" height="14"/><rect x="2" y="20" width="56" height="14"/><rect x="2" y="38" width="56" height="14"/><path d="M70 9h20m-7-6 7 6-7 6"/></svg><h4>Java</h4><p>The language, from syntax to collections and streams.</p><em>JAVA · 8 questions</em></div>
+    <div class="c"><svg width="96" height="54" fill="none" stroke="#0A7F86" stroke-width="2.5"><rect x="2" y="14" width="28" height="26" rx="3"/><rect x="66" y="14" width="28" height="26" rx="3"/><path d="M34 22h28m-7-6 7 6-7 6M62 34H34m7-6-7 6 7 6" stroke-width="2"/></svg><h4>Java Backend</h4><p>Build and ship web services with Spring Boot.</p><em>JBE · 8 questions</em></div>
+  </div>
+</div>
+</body></html>

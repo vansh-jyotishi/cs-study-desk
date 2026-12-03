@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The Lending Desk</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#EAF2EC;color:#10231B;font:16px/1.5 "Hanken Grotesk",sans-serif}
+.bar{background:#12372A;color:#DCEBE2;height:64px;display:flex;align-items:center;padding:0 72px;gap:36px}
+.brand{font:700 21px "Familjen Grotesk";color:#fff;margin-right:20px}
+.bar a{color:#B9D3C5;font-weight:500;font-size:15px}.bar a.on{color:#fff;box-shadow:0 23px 0 -20px #9DE0B8}
+.bar .sp{flex:1}.bar .cta{background:#EAF2EC;color:#12372A;padding:8px 16px;border-radius:6px;font-weight:600}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;padding:64px 72px 0;align-items:start}
+h1{font:700 62px/1.02 "Familjen Grotesk";letter-spacing:-.03em;margin-bottom:22px}
+.lede{font-size:19px;color:#3F564A;max-width:30em;margin-bottom:28px}
+.search{display:flex;gap:10px;margin-bottom:18px}
+.search div{flex:1;background:#fff;border:1px solid #B7CBBE;border-radius:8px;padding:14px 16px;color:#6A8074}
+.btn{background:#12372A;color:#fff;border-radius:8px;padding:14px 22px;font-weight:600}
+.btn.g{background:transparent;color:#12372A;border:1px solid #12372A}
+.row{display:flex;gap:12px}
+.q{background:#fff;border:1px solid #C9D9CE;border-radius:12px;padding:28px;box-shadow:0 14px 30px -18px rgb(18 55 42 / .35)}
+.q .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:14px;color:#3F564A}
+.mark{font:500 12px "Martian Mono";background:#2456D6;color:#fff;padding:5px 9px;border-radius:3px;margin-right:10px}
+.q h2{font:600 25px/1.25 "Familjen Grotesk";letter-spacing:-.01em;margin-bottom:20px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{border:1px solid #C9D9CE;border-radius:8px;padding:13px 14px;display:flex;gap:12px}
+.opt b{font:500 13px "Martian Mono";color:#5A7266}
+.opt.ok{border-color:#1E7B4C;background:#E4F4EA}
+.stamp{margin-top:18px;display:inline-block;font:500 13px "Martian Mono";color:#5A35C8;border:2px solid #5A35C8;border-radius:4px;padding:6px 12px;transform:rotate(-2deg);letter-spacing:.04em}
+.shelf{margin:52px 72px 0}
+.shelf h3{font:600 24px "Familjen Grotesk";margin-bottom:16px;display:flex;justify-content:space-between}
+.shelf h3 span{font:500 15px "Hanken Grotesk";color:#12372A;text-decoration:underline}
+.books{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.book{background:#fff;border:1px solid #C9D9CE;border-radius:10px;display:grid;grid-template-columns:64px 1fr;overflow:hidden;min-height:170px}
+.spine{color:#fff;font:500 12px/1.5 "Martian Mono";padding:16px 0;text-align:center}
+.spine b{display:block;font-size:14px;margin-bottom:6px}
+.book div.t{padding:16px 18px}
+.book h4{font:600 19px/1.2 "Familjen Grotesk";margin-bottom:8px}
+.book p{font-size:14.5px;color:#3F564A}
+.meta{font:400 12px "Martian Mono";color:#5A7266;margin-top:12px}
+</style></head><body>
+<div class="bar"><span class="brand">CS Study Desk</span><a class="on">Home</a><a>Courses</a><a>Search</a><span class="sp"></span><a>Log in</a><span class="cta">Sign up</span></div>
+<div class="hero">
+  <div>
+    <h1>Learn computer science. Then test what stuck.</h1>
+    <p class="lede">4 courses, 16 of the best free resources on the web, and 32 test questions with an explanation for every answer.</p>
+    <div class="search"><div>Search any topic, like binary search tree</div><span class="btn">Search</span></div>
+    <div class="row"><span class="btn">Browse courses</span><span class="btn g">Create a free account</span></div>
+  </div>
+  <div class="q">
+    <div class="top"><span><span class="mark">DSA 005.73</span>Data Structures and Algorithms</span><span>Another question</span></div>
+    <h2>Which traversal of a binary search tree visits the keys in sorted order?</h2>
+    <div class="opts"><div class="opt"><b>A</b>Preorder</div><div class="opt ok"><b>B</b>Inorder</div><div class="opt"><b>C</b>Postorder</div><div class="opt"><b>D</b>Level order</div></div>
+    <span class="stamp">CORRECT · 03 DEC 2026</span>
+  </div>
+</div>
+<div class="shelf">
+  <h3>Courses <span>All courses</span></h3>
+  <div class="books">
+    <div class="book"><div class="spine" style="background:#2456D6"><b>DSA</b>005<br>.73</div><div class="t"><h4>Data Structures and Algorithms</h4><p>Arrays to graphs, and how to reason about speed.</p><div class="meta">60 h · 8 questions</div></div></div>
+    <div class="book"><div class="spine" style="background:#8E3A9D"><b>OOP</b>005<br>.117</div><div class="t"><h4>Object-Oriented Programming</h4><p>Design programs as objects that work together.</p><div class="meta">30 h · 8 questions</div></div></div>
+    <div class="book"><div class="spine" style="background:#C2541B"><b>JAVA</b>005<br>.133</div><div class="t"><h4>Java</h4><p>The language, from syntax to collections and streams.</p><div class="meta">8 questions</div></div></div>
+    <div class="book"><div class="spine" style="background:#0E7C74"><b>JBE</b>005<br>.276</div><div class="t"><h4>Java Backend</h4><p>Build and ship web services with Spring Boot.</p><div class="meta">8 questions</div></div></div>
+  </div>
+</div>
+</body></html>

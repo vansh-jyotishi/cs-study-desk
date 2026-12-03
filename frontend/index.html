@@ -1,36 +1,43 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0A14">
   <title>CS Study Desk</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23FFB088' d='M16 3 28 9.5 16 16 4 9.5z'/%3E%3Cpath fill='%237A4DFF' d='M4 9.5 16 16v13L4 22.5z'/%3E%3Cpath fill='%2319B8C6' d='M28 9.5 16 16v13l12-6.5z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/minimal.css">
-  <link rel="stylesheet" href="css/home.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Literata:ital,opsz,wght@1,7..72,400..700&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/site.css?v=20261204f">
 </head>
 <body>
   <header class="top">
     <div class="wrap top-in">
-      <a class="brand" href="#/">CS Study <span>Desk</span></a>
+      <a class="brand" href="#/">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path class="cube-top" d="M16 3 28 9.5 16 16 4 9.5z"/><path class="cube-left" d="M4 9.5 16 16v13L4 22.5z"/><path class="cube-right" d="M28 9.5 16 16v13l12-6.5z"/></svg>
+        CS Study <span>Desk</span>
+      </a>
       <nav id="nav" class="nav" aria-label="Main"></nav>
     </div>
   </header>
-  <main id="app" class="wrap"><p class="loading">Loading…</p></main>
+  <main id="app"><p class="loading">Loading…</p></main>
   <footer class="foot">
     <div class="wrap foot-in">
-      <span><strong>CS Study Desk</strong> · Learn computer science from the best free resources, then test yourself.</span>
-      <span><a href="#/">Home</a> · <a href="#/courses">Courses</a> · <a href="#/search">Search</a> · <a href="#/chat">Chatbot</a> · <a href="#/progress">My progress</a></span>
+      <p>Learn computer science from the best free resources, then test yourself.</p>
+      <nav aria-label="Footer"><a href="#/">Home</a><a href="#/courses">Courses</a><a href="#/search">Search</a><a href="#/chat">Chatbot</a><a href="#/progress">My progress</a></nav>
     </div>
+    <div class="foot-mark" aria-hidden="true">CS Study <span>Desk</span></div>
   </footer>
 
-  <script src="js/config.js"></script>
-  <script src="js/courses.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/search.js"></script>
-  <script src="js/chat.js"></script>
-  <script src="js/home.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/config.js?v=20261204f"></script>
+  <script src="js/courses.js?v=20261204f"></script>
+  <script src="js/api.js?v=20261204f"></script>
+  <script src="js/search.js?v=20261204f"></script>
+  <script src="js/chat.js?v=20261204f"></script>
+  <script src="js/props.js?v=20261204f"></script>
+  <script src="js/fx.js?v=20261204f"></script>
+  <script src="js/home.js?v=20261204f"></script>
+  <script src="js/app.js?v=20261204f"></script>
 </body>
 </html>

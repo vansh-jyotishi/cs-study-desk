@@ -37,16 +37,15 @@ async function renderChat() {
 
   app.innerHTML = `
     <div class="stack-lg page">
-      <div class="stack">
-        <span class="eyebrow">Study chatbot</span>
-        <h1>Ask anything, or ask about your own notes.</h1>
+      <div class="stack page-head">
+        <h1>Ask anything, or ask about <em>your own notes</em>.</h1>
       </div>
       ${status.configured ? "" : `<div class="notice"><h2>The chatbot isn't set up yet</h2><p>Add your Groq keys as <code>GROQ_API_KEYS</code> in the <code>.env</code> file, then run <code>docker compose up -d --build</code>.</p></div>`}
       <div class="chat">
         <aside class="chat-side">
           <h2>Your files</h2>
           <p class="muted small">Upload notes or a PDF and the chatbot will answer from them. Up to ${status.maxDocuments} files, 5 MB each.</p>
-          <label class="btn ghost small upload">Upload a file<input type="file" id="file" accept=".pdf,.txt,.md,.markdown,.java,.py,.js,.ts,.c,.cpp,.h,.cs,.html,.css,.sql,.json,.xml,.yml,.yaml,.csv" hidden></label>
+          <label class="btn ghost small upload">Upload a file<input type="file" id="file" accept=".pdf,.txt,.md,.markdown,.java,.py,.js,.ts,.c,.cpp,.h,.cs,.html,.css,.sql,.json,.xml,.yml,.yaml,.csv" class="sr"></label>
           <p class="form-error" id="upload-error" role="alert" hidden></p>
           <ul class="docs" id="docs"></ul>
           <p class="muted small">Files are kept only until the server restarts and are never saved to the database.</p>

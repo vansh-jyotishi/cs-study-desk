@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Category standard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#F6F7F9;color:#111827;font:16px/1.5 Figtree,sans-serif}
+.bar{height:64px;background:#fff;border-bottom:1px solid #E5E7EB;display:flex;align-items:center;padding:0 72px;gap:32px}
+.brand{font:700 20px Figtree;margin-right:20px}
+.bar a{color:#4B5563;font-weight:500;font-size:15px}.bar a.on{color:#2563EB}
+.bar .sp{flex:1}.bar .cta{background:#2563EB;color:#fff;padding:8px 16px;border-radius:8px;font-weight:600}
+.hero{text-align:center;padding:76px 0 0}
+h1{font:700 56px/1.08 Figtree;letter-spacing:-.03em;max-width:15em;margin:0 auto 20px}
+.lede{font-size:19px;color:#4B5563;max-width:34em;margin:0 auto 30px}
+.search{display:flex;gap:10px;width:620px;margin:0 auto 18px}
+.search div{flex:1;background:#fff;border:1px solid #D1D5DB;border-radius:10px;padding:14px 16px;color:#9CA3AF;text-align:left}
+.btn{background:#2563EB;color:#fff;border-radius:10px;padding:14px 22px;font-weight:600}
+.btn.g{background:#fff;color:#111827;border:1px solid #D1D5DB}
+.row{display:flex;gap:12px;justify-content:center}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:68px 72px 0}
+.c{background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:24px;box-shadow:0 1px 2px rgb(0 0 0 / .05)}
+.tag{display:inline-block;background:#EFF6FF;color:#2563EB;font-weight:600;font-size:13px;padding:3px 10px;border-radius:999px;margin-bottom:14px}
+.c h4{font:600 20px/1.25 Figtree;margin-bottom:8px}.c p{color:#4B5563;font-size:15px;margin-bottom:16px}.c em{font-style:normal;color:#6B7280;font-size:13px}
+</style></head><body>
+<div class="bar"><span class="brand">CS Study Desk</span><a class="on">Home</a><a>Courses</a><a>Search</a><span class="sp"></span><a>Log in</a><span class="cta">Sign up</span></div>
+<div class="hero">
+  <h1>Learn computer science. Then test what stuck.</h1>
+  <p class="lede">4 courses, 16 of the best free resources on the web, and 32 test questions with an explanation for every answer.</p>
+  <div class="search"><div>Search any topic, like binary search tree</div><span class="btn">Search</span></div>
+  <div class="row"><span class="btn">Browse courses</span><span class="btn g">Create a free account</span></div>
+</div>
+<div class="cards">
+  <div class="c"><span class="tag">DSA</span><h4>Data Structures and Algorithms</h4><p>Arrays to graphs, and how to reason about speed.</p><em>60 h · 8-question test</em></div>
+  <div class="c"><span class="tag">OOP</span><h4>Object-Oriented Programming</h4><p>Design programs as objects that work together.</p><em>30 h · 8-question test</em></div>
+  <div class="c"><span class="tag">JAVA</span><h4>Java</h4><p>The language, from syntax to collections and streams.</p><em>8-question test</em></div>
+  <div class="c"><span class="tag">JBE</span><h4>Java Backend</h4><p>Build and ship web services with Spring Boot.</p><em>8-question test</em></div>
+</div>
+</body></html>

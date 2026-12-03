@@ -55,23 +55,32 @@ async function loadProgress(force) {
   return progressCache;
 }
 
+// At this width and below the menu is drawn in two rows: brand and account buttons, then the page links.
+const compactNav = matchMedia("(max-width: 980px)");
+let navPath = "/";
+
 function renderNav(path) {
+  navPath = path;
   const user = Api.currentUser();
   const link = (href, label) => {
     const target = href.slice(1);
     const on = target === "/" ? path === "/" : path.startsWith(target);
     return `<a href="${href}" ${on ? 'aria-current="page"' : ""}>${label}</a>`;
   };
-  nav.innerHTML = `
+  const links = `
     ${link("#/", "Home")}
     ${link("#/courses", "Courses")}
     ${link("#/search", "Search")}
     ${user ? link("#/chat", "Chatbot") : ""}
-    ${user ? link("#/progress", "My progress") : ""}
+    ${user ? link("#/progress", "My progress") : ""}`;
+  const account = `
     <span class="nav-gap"></span>
     ${user
       ? `<span class="who">${firstName(user)}</span><button class="btn ghost small" id="logout" type="button">Log out</button>`
       : `${link("#/login", "Log in")}<a class="btn small" href="#/signup">Sign up</a>`}`;
+  // The same items either way. In the two-row menu the account buttons are on the first row, so they also come
+  // first in the page: the Tab key then moves through the menu in the order it is drawn.
+  nav.innerHTML = compactNav.matches ? account + links : links + account;
   const out = document.getElementById("logout");
   if (out) out.addEventListener("click", () => {
     Api.logout();
@@ -80,6 +89,18 @@ function renderNav(path) {
     if (location.hash === "#/") queueRoute(); else location.hash = "#/";
   });
 }
+// When the window crosses that width, write the menu again in the other order. If the keyboard was on a menu item,
+// put it back on the same item afterwards, so someone tabbing through the menu while zooming does not lose their place.
+const redrawNav = () => {
+  const held = nav.contains(document.activeElement) ? document.activeElement : null;
+  const find = !held ? "" : held.id ? "#" + held.id : held.hasAttribute("href") ? `a[href="${held.getAttribute("href")}"]` : "";
+  renderNav(navPath);
+  const again = find ? nav.querySelector(find) : null;
+  if (again) again.focus({ preventScroll: true });
+};
+// Safari before 14 has no addEventListener on a media query, only the older addListener.
+if (compactNav.addEventListener) compactNav.addEventListener("change", redrawNav);
+else if (compactNav.addListener) compactNav.addListener(redrawNav);
 
 function scorePill(p) {
   if (!p) return `<span class="score-pill none">Not attempted</span>`;
@@ -94,7 +115,7 @@ function courseCard(c, progress) {
       <span class="card-top"><span class="code">${esc(c.code)}</span>${Api.currentUser() ? scorePill(p) : ""}</span>
       <h3>${esc(c.name)}</h3>
       <p>${esc(c.tagline)}</p>
-      <span class="card-meta">${esc(c.level)} · ~${c.hours} h · ${c.questions.length}-question test${c.generated ? ` · AI course by ${esc(c.createdBy || "a student")}` : ""}</span>
+      <span class="card-meta"><span>${esc(c.level)}</span><span>about ${c.hours} hours</span><span>${c.questions.length}-question test</span>${c.generated ? `<span>AI course by ${esc(c.createdBy || "a student")}</span>` : ""}</span>
     </a>`;
 }
 
@@ -107,14 +128,12 @@ async function renderHome() {
   const totalResources = COURSES.reduce((n, c) => n + c.resources.length, 0);
 
   const heroText = user
-    ? `<span class="eyebrow">Welcome back, ${firstName(user)}</span>
-       <h1>Pick up where you left off.</h1>
+    ? `<h1>Welcome back, <em>${firstName(user)}</em>.</h1>
        <p class="lede">${progress && progress.testsTaken
           ? `You've taken ${progress.testsTaken} test${progress.testsTaken === 1 ? "" : "s"} across ${progress.coursesAttempted} of ${COURSES.length} courses, with an average best score of ${progress.averageBestPercent}%.`
           : "You haven't taken a test yet. Choose a course, read through the material, then see how much stuck."}</p>
        <div class="row"><a class="btn" href="#/courses">Continue learning</a><a class="btn ghost" href="#/progress">See my progress</a></div>`
-    : `<span class="eyebrow">Computer science, one course at a time</span>
-       <h1>Learn it properly. Then prove it to yourself.</h1>
+    : `<h1>Learn it properly. Then <em>prove it</em> to yourself.</h1>
        <p class="lede">Four focused courses built from the best free material on the internet. Study the topics, take the test, and watch your scores improve.</p>
        <div class="row"><a class="btn" href="#/courses">Browse courses</a><a class="btn ghost" href="#/signup">Create a free account</a></div>`;
 
@@ -138,7 +157,7 @@ async function renderHome() {
         </form>
       </div>
       <aside class="panel" aria-label="${user ? "Your best scores" : "Course tracks"}">
-        <span class="eyebrow">${user ? "Your best scores" : "Course tracks"}</span>
+        <h2>${user ? "Your best scores" : "Course tracks"}</h2>
         ${panelRows}
         <p class="panel-note">${user ? "Bars show your best test score in each course." : "Log in to save your test scores and track them here."}</p>
       </aside>
@@ -152,7 +171,7 @@ async function renderHome() {
     </section>
 
     <section class="stack-lg">
-      <div class="section-head"><h2>Courses</h2><a href="#/courses">View all courses →</a></div>
+      <div class="section-head"><h2>Courses</h2><a href="#/courses">View all courses</a></div>
       <div class="cards">${COURSES.map(c => courseCard(c, progress)).join("")}</div>
     </section>
 
@@ -192,9 +211,9 @@ async function renderCourses() {
   const [progress, generated] = await Promise.all([loadProgress(), loadGenerated(true)]);
   app.innerHTML = `
     <div class="stack-lg page">
-      <div class="stack">
-        <span class="eyebrow">${COURSES.length + generated.length} courses</span>
-        <h1>Courses</h1>
+      <div class="stack page-head">
+        <canvas class="deco" data-fx="deco" data-place="courses" data-deco="moon shard1" aria-hidden="true"></canvas>
+        <h1>Courses <span class="count">${COURSES.length + generated.length}<span class="sr"> in total</span></span></h1>
         <p class="lede">Open a course to see its topics and study resources, then take its test.</p>
       </div>
       <div class="cards">${COURSES.map(c => courseCard(c, progress)).join("")}</div>
@@ -210,6 +229,7 @@ async function renderCourses() {
       </section>
 
       <section class="gen">
+        <canvas class="gen-canvas" data-fx="gen" aria-hidden="true"></canvas>
         <div class="stack" style="gap:.3rem">
           <h2>Generate your own course</h2>
           <p class="muted">Name a topic and the AI plans the lessons, finds things to watch and read for each one, and writes a test. Your course is added to the list above for everyone.</p>
@@ -266,13 +286,16 @@ async function renderGeneratedCourse(c) {
 
   app.innerHTML = `
     <div class="stack-lg page" style="${colorVar(c)}">
-      <a class="back" href="#/courses">← All courses</a>
-      <div class="subject-head">
-        <span class="eyebrow">AI course by ${esc(c.createdBy || "a student")} · ${esc(c.level)} · ~${c.hours} h of study</span>
-        <h1>${esc(c.name)}</h1>
-        <p class="lede">${esc(c.description || c.tagline)}</p>
-        <p class="muted small">This course was written by AI. The links are real search results, but double-check anything important.</p>
-      </div>
+      <a class="back" href="#/courses">All courses</a>
+      <header class="course-head">
+        <div class="course-head-text">
+          <h1>${esc(c.name)}</h1>
+          <p class="lede">${esc(c.description || c.tagline)}</p>
+          <p class="course-meta"><span class="code">AI</span><span>By ${esc(c.createdBy || "a student")}</span><span>${esc(c.level)}</span><span>about ${c.hours} hours of study</span></p>
+          <p class="muted small">This course was written by AI. The links are real search results, but double-check anything important.</p>
+        </div>
+        <canvas class="course-obj" data-fx="obj" data-obj="${esc(c.id)}" data-ring="${esc(JSON.stringify(c.topics))}" aria-hidden="true"></canvas>
+      </header>
       ${c.topics.length ? `<ul class="topics">${c.topics.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
 
       <section class="stack">
@@ -289,7 +312,7 @@ async function renderGeneratedCourse(c) {
                 <h3><span class="lesson-n">${i + 1}.</span> ${esc(l.title)}</h3>
                 <p class="muted">${esc(l.summary)}</p>
                 <ul class="lesson-links">
-                  ${l.resources.map(r => `<li><span class="kind">${esc(kinds[r.type] || "Link")}</span><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(r.title)} ↗</a><span class="muted small">${esc(r.source)}</span></li>`).join("")}
+                  ${l.resources.map(r => `<li><span class="kind">${esc(kinds[r.type] || "Link")}</span><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(r.title)}</a><span class="muted small">${esc(r.source)}</span></li>`).join("")}
                   <li><span class="kind">More</span><a href="#/search?q=${encodeURIComponent(l.query || l.title)}">Search for more on this lesson</a></li>
                 </ul>
               </div>
@@ -343,12 +366,15 @@ async function renderCourse(c) {
   const p = progress && progress.courses[c.id];
   app.innerHTML = `
     <div class="stack-lg page" style="${colorVar(c)}">
-      <a class="back" href="#/courses">← All courses</a>
-      <div class="subject-head">
-        <span class="eyebrow">${esc(c.code)} · ${esc(c.level)} · ~${c.hours} h of study</span>
-        <h1>${esc(c.name)}</h1>
-        <p class="lede">${esc(c.description)}</p>
-      </div>
+      <a class="back" href="#/courses">All courses</a>
+      <header class="course-head">
+        <div class="course-head-text">
+          <h1>${esc(c.name)}</h1>
+          <p class="lede">${esc(c.description)}</p>
+          <p class="course-meta"><span class="code">${esc(c.code)}</span><span>${esc(c.level)}</span><span>about ${c.hours} hours of study</span><span>${c.questions.length}-question test</span></p>
+        </div>
+        <canvas class="course-obj" data-fx="obj" data-obj="${esc(c.id)}" data-ring="${esc(JSON.stringify(c.topics))}" aria-hidden="true"></canvas>
+      </header>
       <div class="grid2">
         <section class="stack">
           <h2>What you'll cover</h2>
@@ -367,7 +393,7 @@ async function renderCourse(c) {
           <ul class="reading">
             ${c.resources.map(r => `
               <li><span class="kind">${esc(r.kind)}</span>
-                <div><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)} ↗</a><p>${esc(r.note)}</p></div>
+                <div><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a><p>${esc(r.note)}</p></div>
               </li>`).join("")}
           </ul>
         </section>
@@ -389,9 +415,9 @@ function renderTest(c) {
     const q = c.questions[index];
     app.innerHTML = `
       <div class="stack-lg page narrow" style="${colorVar(c)}">
-        <a class="back" href="#/courses/${c.id}">← ${esc(c.name)}</a>
+        <a class="back" href="#/courses/${c.id}">${esc(c.name)}</a>
         <div class="stack" style="gap:.5rem">
-          <span class="eyebrow">Question ${index + 1} of ${total}</span>
+          <span class="q-count">Question ${index + 1} of ${total}</span>
           <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${index}"><div style="width:${(100 * index) / total}%"></div></div>
         </div>
         <div class="qcard">
@@ -447,10 +473,11 @@ function renderTest(c) {
     const verdict = percent >= 75 ? "Strong result." : percent >= 50 ? "Good start. Review the ones you missed and try again." : "Go back through the resources, then retake the test.";
     app.innerHTML = `
       <div class="stack-lg page narrow" style="${colorVar(c)}">
-        <a class="back" href="#/courses/${c.id}">← ${esc(c.name)}</a>
-        <div class="stack">
-          <span class="eyebrow">${esc(c.name)} test result</span>
-          <div class="result-big">${score}/${total}</div>
+        <a class="back" href="#/courses/${c.id}">${esc(c.name)}</a>
+        <div class="stack result-head">
+          ${percent >= 75 ? `<canvas class="burst" data-fx="burst" aria-hidden="true"></canvas>` : ""}
+          <h1 class="score-title">${esc(c.name)} test result</h1>
+          <div class="result-big">${score}<span>/${total}</span></div>
           <p class="lede">${percent}%. ${verdict}</p>
           ${saved}
           <div class="row"><a class="btn" href="#/courses/${c.id}/test" id="retake">Retake test</a><a class="btn ghost" href="#/courses">All courses</a>${user ? `<a class="btn ghost" href="#/progress">My progress</a>` : ""}</div>
@@ -459,13 +486,14 @@ function renderTest(c) {
           <h2>Review</h2>
           <ul class="review">
             ${review.map(r => `
-              <li><span class="mark ${r.right ? "y" : "n"}">${r.right ? "✓" : "✗"}</span>
+              <li><span class="mark ${r.right ? "y" : "n"}"><span class="sr">${r.right ? "Correct" : "Wrong"}</span></span>
                 <div><p>${rich(r.q.q)}</p><p class="sub">${r.right ? "" : `You chose ${LETTERS[r.chosen]}. `}Answer: ${LETTERS[r.q.answer]}. ${esc(r.q.options[r.q.answer])}</p></div>
               </li>`).join("")}
           </ul>
         </section>
       </div>`;
     document.getElementById("retake").addEventListener("click", e => { e.preventDefault(); renderTest(c); });
+    if (window.FX) FX.scan(app);
     window.scrollTo(0, 0);
   }
 
@@ -488,6 +516,10 @@ function renderAuth(mode) {
   if (Api.currentUser()) { location.hash = "#/search"; return; }
   app.innerHTML = `
     <div class="auth page">
+      <aside class="auth-art">
+        <canvas data-fx="mini" aria-hidden="true"></canvas>
+        <p>${COURSES.length} courses, a test for each, and an explanation for <em>every</em> answer.</p>
+      </aside>
       <form class="form" id="auth-form" novalidate>
         <div class="stack" style="gap:.35rem">
           <h1>${signup ? "Create your account" : "Log in"}</h1>
@@ -539,9 +571,10 @@ async function renderProgress() {
   const date = iso => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
   app.innerHTML = `
     <div class="stack-lg page">
-      <div class="stack">
-        <span class="eyebrow">${esc(user.email)}</span>
-        <h1>${firstName(user)}'s progress</h1>
+      <div class="stack page-head">
+        <canvas class="deco" data-fx="deco" data-place="progress" data-deco="mosaic1 mosaic2" aria-hidden="true"></canvas>
+        <h1>${firstName(user)}'s <em>progress</em></h1>
+        <p class="muted">Signed in as ${esc(user.email)}</p>
       </div>
       <section class="stats" aria-label="Summary">
         <div><strong>${progress.testsTaken}</strong><span>tests taken</span></div>
@@ -549,20 +582,20 @@ async function renderProgress() {
         <div><strong>${progress.averageBestPercent == null ? "–" : progress.averageBestPercent + "%"}</strong><span>average best score</span></div>
       </section>
       <div class="table-wrap">
-        <table class="ptable">
-          <thead><tr><th>Course</th><th>Best</th><th>Latest</th><th>Attempts</th><th>Last taken</th><th></th></tr></thead>
-          <tbody>
+        <table class="ptable" role="table">
+          <thead role="rowgroup"><tr role="row"><th role="columnheader">Course</th><th role="columnheader">Best</th><th role="columnheader">Latest</th><th role="columnheader">Attempts</th><th role="columnheader">Last taken</th><th role="columnheader"><span class="sr">Test</span></th></tr></thead>
+          <tbody role="rowgroup">
             ${rows.map(c => {
               const p = progress.courses[c.id];
               const percent = p ? pct(p.bestScore, p.bestTotal) : 0;
               return `
-              <tr style="${colorVar(c)}">
-                <td><a class="pname" href="#/courses/${c.id}"><span class="code">${esc(c.code)}</span> ${esc(c.name)}</a></td>
-                <td>${p ? `<span class="bar-cell"><span class="bar"><span style="width:${percent}%"></span></span>${p.bestScore}/${p.bestTotal}</span>` : `<span class="muted">Not attempted</span>`}</td>
-                <td>${p ? `${p.lastScore}/${p.lastTotal}` : "–"}</td>
-                <td>${p ? p.attempts : 0}</td>
-                <td>${p ? date(p.lastAttemptAt) : "–"}</td>
-                <td><a class="btn ghost small" href="#/courses/${c.id}/test">${p ? "Retake" : "Take test"}</a></td>
+              <tr role="row" style="${colorVar(c)}">
+                <td role="cell"><a class="pname" href="#/courses/${c.id}"><span class="code">${esc(c.code)}</span> ${esc(c.name)}</a></td>
+                <td role="cell" data-label="Best">${p ? `<span class="bar-cell"><span class="bar"><span style="width:${percent}%"></span></span>${p.bestScore}/${p.bestTotal}</span>` : `<span class="muted">Not attempted</span>`}</td>
+                <td role="cell" data-label="Latest">${p ? `${p.lastScore}/${p.lastTotal}` : "–"}</td>
+                <td role="cell" data-label="Attempts">${p ? p.attempts : 0}</td>
+                <td role="cell" data-label="Last taken">${p ? date(p.lastAttemptAt) : "–"}</td>
+                <td role="cell"><a class="btn ghost small" href="#/courses/${c.id}/test">${p ? "Retake" : "Take test"}</a></td>
               </tr>`;
             }).join("")}
           </tbody>
@@ -592,6 +625,8 @@ async function route() {
   const params = new URLSearchParams(rawQuery);
   renderNav(path);
   const parts = path.split("/").filter(Boolean);
+  // Lets the stylesheet treat pages differently (for example the full-width homepage).
+  document.documentElement.dataset.page = parts[0] || "home";
   try {
     // AI-generated courses have ids like "ai-1a2b3c4d" and must be loaded before they can be opened.
     if (parts[0] === "courses" && parts[1] && parts[1].startsWith("ai-")) await loadGenerated();
@@ -610,6 +645,8 @@ async function route() {
     showError(err);
   }
   renderNav(path);
+  // Start any decorative 3D canvases the page just drew (js/fx.js).
+  if (window.FX) FX.scan(app);
   window.scrollTo(0, 0);
 }
 

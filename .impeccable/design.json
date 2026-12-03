@@ -1,0 +1,956 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T19:26:31Z",
+  "title": "Design System: CS Study Desk",
+  "extensions": {
+    "colorMeta": {
+      "void": {
+        "role": "neutral",
+        "displayName": "Void",
+        "canonical": "#0A0A14",
+        "oklch": "oklch(15.0% 0.021 283.5)",
+        "tonalRamp": [
+          "#0B0B0E",
+          "#25262D",
+          "#434450",
+          "#646572",
+          "#878896",
+          "#ACADBA",
+          "#CFD0D9",
+          "#EDEEF4"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "#11121B",
+        "oklch": "oklch(18.6% 0.018 279.5)",
+        "tonalRamp": [
+          "#0A0B0E",
+          "#25262D",
+          "#43444F",
+          "#646571",
+          "#868894",
+          "#ABADB8",
+          "#CFD0D8",
+          "#EDEEF3"
+        ]
+      },
+      "panel-raised": {
+        "role": "neutral",
+        "displayName": "Raised Panel",
+        "canonical": "#191B28",
+        "oklch": "oklch(22.6% 0.025 277.4)",
+        "tonalRamp": [
+          "#0A0B0F",
+          "#24262F",
+          "#414453",
+          "#626575",
+          "#858899",
+          "#AAADBC",
+          "#CED0DB",
+          "#EDEEF5"
+        ]
+      },
+      "hair": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#262839",
+        "oklch": "oklch(28.3% 0.031 279.0)",
+        "tonalRamp": [
+          "#0A0B10",
+          "#242531",
+          "#414456",
+          "#626578",
+          "#85889C",
+          "#AAADC0",
+          "#CED0DE",
+          "#ECEEF7"
+        ]
+      },
+      "edge": {
+        "role": "neutral",
+        "displayName": "Edge",
+        "canonical": "#666A84",
+        "oklch": "oklch(53.1% 0.041 278.1)",
+        "tonalRamp": [
+          "#0A0B12",
+          "#232534",
+          "#40435B",
+          "#60647E",
+          "#8387A2",
+          "#A8ACC5",
+          "#CDD0E2",
+          "#ECEEF9"
+        ]
+      },
+      "snow": {
+        "role": "primary",
+        "displayName": "Paper White",
+        "canonical": "#FFFFFF",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#AEAEAE",
+          "#D1D1D1",
+          "#EEEEEE"
+        ]
+      },
+      "fog": {
+        "role": "neutral",
+        "displayName": "Fog",
+        "canonical": "#D5D7E5",
+        "oklch": "oklch(88.2% 0.019 279.5)",
+        "tonalRamp": [
+          "#0A0B0E",
+          "#25262D",
+          "#43444F",
+          "#636571",
+          "#868895",
+          "#ABADB9",
+          "#CFD0D9",
+          "#EDEEF3"
+        ]
+      },
+      "haze": {
+        "role": "neutral",
+        "displayName": "Haze",
+        "canonical": "#9DA0B8",
+        "oklch": "oklch(71.1% 0.035 279.8)",
+        "tonalRamp": [
+          "#0A0B11",
+          "#242532",
+          "#414357",
+          "#62647A",
+          "#84879F",
+          "#AAACC2",
+          "#CED0DF",
+          "#ECEEF7"
+        ]
+      },
+      "cloud-cream": {
+        "role": "secondary",
+        "displayName": "Aurora Cream",
+        "canonical": "#EDD9D3",
+        "oklch": "oklch(90.0% 0.024 37.4)",
+        "tonalRamp": [
+          "#0F0A09",
+          "#2E2421",
+          "#51413C",
+          "#73625D",
+          "#97857F",
+          "#BAAAA5",
+          "#DACECA",
+          "#F4EDEA"
+        ]
+      },
+      "cloud-rose": {
+        "role": "secondary",
+        "displayName": "Aurora Rose",
+        "canonical": "#D0707F",
+        "oklch": "oklch(65.8% 0.121 11.0)",
+        "tonalRamp": [
+          "#1A0307",
+          "#46101C",
+          "#772235",
+          "#9F4455",
+          "#C76877",
+          "#E8919D",
+          "#FDBEC5",
+          "#FFE3E7"
+        ]
+      },
+      "cloud-ember": {
+        "role": "secondary",
+        "displayName": "Coral Ember",
+        "canonical": "#C9705C",
+        "oklch": "oklch(64.1% 0.117 33.7)",
+        "tonalRamp": [
+          "#1A0402",
+          "#451409",
+          "#762716",
+          "#9E4937",
+          "#C56D59",
+          "#E79683",
+          "#FBC1B3",
+          "#FFE5DC"
+        ]
+      },
+      "cloud-wine": {
+        "role": "secondary",
+        "displayName": "Aurora Wine",
+        "canonical": "#93345F",
+        "oklch": "oklch(47.4% 0.135 355.5)",
+        "tonalRamp": [
+          "#1A020C",
+          "#460C28",
+          "#771B48",
+          "#9F3F69",
+          "#C7638D",
+          "#E98DB1",
+          "#FDBBD3",
+          "#FFE1F0"
+        ]
+      },
+      "cloud-plum": {
+        "role": "secondary",
+        "displayName": "Aurora Plum",
+        "canonical": "#5E1C62",
+        "oklch": "oklch(36.2% 0.132 325.5)",
+        "tonalRamp": [
+          "#150416",
+          "#3B133D",
+          "#662669",
+          "#8B488E",
+          "#B16BB4",
+          "#D394D6",
+          "#ECC0EE",
+          "#FFE4FF"
+        ]
+      },
+      "cloud-indigo": {
+        "role": "secondary",
+        "displayName": "Aurora Indigo",
+        "canonical": "#2E2A74",
+        "oklch": "oklch(33.7% 0.123 279.9)",
+        "tonalRamp": [
+          "#08081E",
+          "#201F4D",
+          "#3B3A83",
+          "#595CAA",
+          "#7B7FD2",
+          "#A0A6F1",
+          "#C7CCFF",
+          "#E8ECFF"
+        ]
+      },
+      "cloud-navy": {
+        "role": "secondary",
+        "displayName": "Aurora Navy",
+        "canonical": "#153A70",
+        "oklch": "oklch(35.4% 0.103 258.3)",
+        "tonalRamp": [
+          "#030B1B",
+          "#0F2648",
+          "#20447A",
+          "#4066A0",
+          "#628AC7",
+          "#8BB0E7",
+          "#B9D3FA",
+          "#DFF0FF"
+        ]
+      },
+      "cloud-teal": {
+        "role": "secondary",
+        "displayName": "Deep Aurora Teal",
+        "canonical": "#0D8196",
+        "oklch": "oklch(55.6% 0.096 214.8)",
+        "tonalRamp": [
+          "#000F14",
+          "#002E3A",
+          "#005064",
+          "#007388",
+          "#3298AD",
+          "#6BBCCF",
+          "#A6DBE9",
+          "#D4F5FE"
+        ]
+      },
+      "aurora-peach": {
+        "role": "tertiary",
+        "displayName": "Bright Peach",
+        "canonical": "#FFB088",
+        "oklch": "oklch(82.4% 0.107 47.6)",
+        "tonalRamp": [
+          "#180500",
+          "#421901",
+          "#702F03",
+          "#97502A",
+          "#BE744D",
+          "#DF9C7A",
+          "#F5C5AD",
+          "#FFE7D8"
+        ]
+      },
+      "aurora-pink": {
+        "role": "tertiary",
+        "displayName": "Bright Pink",
+        "canonical": "#F0468A",
+        "oklch": "oklch(65.5% 0.212 0.6)",
+        "tonalRamp": [
+          "#220009",
+          "#550023",
+          "#8F003F",
+          "#BC0060",
+          "#E73C82",
+          "#FF74A8",
+          "#FFADCD",
+          "#FFD9EC"
+        ]
+      },
+      "aurora-violet": {
+        "role": "tertiary",
+        "displayName": "Bright Violet",
+        "canonical": "#7A4DFF",
+        "oklch": "oklch(57.7% 0.247 287.6)",
+        "tonalRamp": [
+          "#0D002F",
+          "#2A0070",
+          "#4B00BA",
+          "#6933E7",
+          "#8960FF",
+          "#AA90FF",
+          "#CCC1FF",
+          "#EAE6FF"
+        ]
+      },
+      "aurora-blue": {
+        "role": "tertiary",
+        "displayName": "Bright Blue",
+        "canonical": "#2B4FE0",
+        "oklch": "oklch(50.2% 0.223 266.7)",
+        "tonalRamp": [
+          "#01042D",
+          "#08146E",
+          "#1528B6",
+          "#2D52E3",
+          "#4C7AFF",
+          "#75A5FF",
+          "#A9CEFF",
+          "#D5EEFF"
+        ]
+      },
+      "aurora-teal": {
+        "role": "tertiary",
+        "displayName": "Bright Teal",
+        "canonical": "#19B8C6",
+        "oklch": "oklch(71.5% 0.119 204.8)",
+        "tonalRamp": [
+          "#001014",
+          "#003039",
+          "#005462",
+          "#007886",
+          "#009DAB",
+          "#4DC1CD",
+          "#98DFE7",
+          "#CDF8FD"
+        ]
+      },
+      "lilac": {
+        "role": "primary",
+        "displayName": "Lilac Signal",
+        "canonical": "#B9A8FF",
+        "oklch": "oklch(77.9% 0.123 292.3)",
+        "tonalRamp": [
+          "#0C071D",
+          "#291C4B",
+          "#48357F",
+          "#6956A6",
+          "#8C7ACD",
+          "#AFA1ED",
+          "#D2C9FE",
+          "#EFEAFF"
+        ]
+      },
+      "button-hover": {
+        "role": "primary",
+        "displayName": "Pale Lilac White",
+        "canonical": "#E7E2FF",
+        "oklch": "oklch(92.6% 0.039 293.5)",
+        "tonalRamp": [
+          "#0B0A11",
+          "#272432",
+          "#464158",
+          "#67627B",
+          "#8A859F",
+          "#AEAAC2",
+          "#D1CEDF",
+          "#EFEDF8"
+        ]
+      },
+      "good": {
+        "role": "tertiary",
+        "displayName": "Right Green",
+        "canonical": "#4ADBA0",
+        "oklch": "oklch(79.9% 0.150 162.3)",
+        "tonalRamp": [
+          "#001205",
+          "#003416",
+          "#005B2B",
+          "#007F4B",
+          "#00A46D",
+          "#50C895",
+          "#9AE4BF",
+          "#CEFBE3"
+        ]
+      },
+      "good-soft": {
+        "role": "tertiary",
+        "displayName": "Right Green Deep",
+        "canonical": "#10291F",
+        "oklch": "oklch(25.7% 0.037 165.4)",
+        "tonalRamp": [
+          "#060D0A",
+          "#1B2A23",
+          "#324B40",
+          "#526D61",
+          "#759184",
+          "#9CB5A9",
+          "#C4D6CD",
+          "#E6F2EC"
+        ]
+      },
+      "bad": {
+        "role": "tertiary",
+        "displayName": "Wrong Coral",
+        "canonical": "#FF7D90",
+        "oklch": "oklch(74.4% 0.159 12.6)",
+        "tonalRamp": [
+          "#1E0005",
+          "#4E0117",
+          "#83022D",
+          "#AD324C",
+          "#D7596E",
+          "#F88695",
+          "#FFB7C0",
+          "#FFDFE3"
+        ]
+      },
+      "bad-soft": {
+        "role": "tertiary",
+        "displayName": "Wrong Coral Deep",
+        "canonical": "#321420",
+        "oklch": "oklch(24.1% 0.051 356.4)",
+        "tonalRamp": [
+          "#12080B",
+          "#341F27",
+          "#5B3A46",
+          "#7F5A67",
+          "#A37D8A",
+          "#C6A3AF",
+          "#E3C9D1",
+          "#FAE9EF"
+        ]
+      },
+      "course-dsa": {
+        "role": "tertiary",
+        "displayName": "DSA Periwinkle",
+        "canonical": "#8C9BFF",
+        "oklch": "oklch(72.0% 0.146 275.7)",
+        "tonalRamp": [
+          "#060722",
+          "#1B1E55",
+          "#33378F",
+          "#515AB8",
+          "#727FE0",
+          "#98A6FE",
+          "#C0CDFF",
+          "#E4ECFF"
+        ]
+      },
+      "course-oop": {
+        "role": "tertiary",
+        "displayName": "OOP Orchid",
+        "canonical": "#C58BFF",
+        "oklch": "oklch(73.9% 0.171 305.7)",
+        "tonalRamp": [
+          "#120320",
+          "#350E52",
+          "#5B1F89",
+          "#7E44B2",
+          "#A369DA",
+          "#C593F8",
+          "#E1C0FF",
+          "#F9E4FF"
+        ]
+      },
+      "course-java": {
+        "role": "tertiary",
+        "displayName": "Java Apricot",
+        "canonical": "#FFA466",
+        "oklch": "oklch(79.8% 0.133 53.9)",
+        "tonalRamp": [
+          "#1A0400",
+          "#461500",
+          "#772900",
+          "#9E4C00",
+          "#C6702F",
+          "#E79964",
+          "#FBC3A0",
+          "#FFE6D0"
+        ]
+      },
+      "course-jbe": {
+        "role": "tertiary",
+        "displayName": "Java Backend Mint",
+        "canonical": "#3FD6C8",
+        "oklch": "oklch(79.5% 0.125 185.9)",
+        "tonalRamp": [
+          "#00110E",
+          "#00322C",
+          "#00584F",
+          "#007C71",
+          "#00A194",
+          "#4AC4B8",
+          "#97E2D8",
+          "#CCF9F3"
+        ]
+      },
+      "course-ai": {
+        "role": "tertiary",
+        "displayName": "AI Course Rose",
+        "canonical": "#FF7AB8",
+        "oklch": "oklch(75.1% 0.174 352.9)",
+        "tonalRamp": [
+          "#1D000E",
+          "#4C002B",
+          "#81004D",
+          "#AB2B6F",
+          "#D45392",
+          "#F682B6",
+          "#FFB5D7",
+          "#FFDDF2"
+        ]
+      },
+      "fx-main": {
+        "role": "drawing",
+        "displayName": "Drawing Violet",
+        "canonical": "#8B6CFF",
+        "oklch": "oklch(63.6% 0.209 288.7)",
+        "tonalRamp": [
+          "#0D0229",
+          "#290965",
+          "#4A16A8",
+          "#6842D3",
+          "#896AFD",
+          "#AC96FF",
+          "#CEC3FF",
+          "#ECE7FF"
+        ]
+      },
+      "fx-pop": {
+        "role": "drawing",
+        "displayName": "Drawing Peach",
+        "canonical": "#FFB088",
+        "oklch": "oklch(82.4% 0.107 47.6)",
+        "tonalRamp": [
+          "#180500",
+          "#421901",
+          "#702F03",
+          "#97502A",
+          "#BE744D",
+          "#DF9C7A",
+          "#F5C5AD",
+          "#FFE7D8"
+        ]
+      },
+      "fx-paper": {
+        "role": "drawing",
+        "displayName": "Grid Paper",
+        "canonical": "#F4F5FF",
+        "oklch": "oklch(97.2% 0.013 281.6)",
+        "tonalRamp": [
+          "#0B0B0D",
+          "#26262B",
+          "#44444C",
+          "#64656E",
+          "#878891",
+          "#ACADB5",
+          "#D0D0D6",
+          "#EEEEF2"
+        ]
+      },
+      "fx-pale": {
+        "role": "drawing",
+        "displayName": "Drawing Cyan",
+        "canonical": "#45CFDD",
+        "oklch": "oklch(78.7% 0.117 204.9)",
+        "tonalRamp": [
+          "#001014",
+          "#003038",
+          "#005462",
+          "#007886",
+          "#009DAA",
+          "#50C1CD",
+          "#99DFE7",
+          "#CDF8FC"
+        ]
+      },
+      "fx-far": {
+        "role": "drawing",
+        "displayName": "Grid Horizon Rose",
+        "canonical": "#D0707F",
+        "oklch": "oklch(65.8% 0.121 11.0)",
+        "tonalRamp": [
+          "#1A0307",
+          "#46101C",
+          "#772235",
+          "#9F4455",
+          "#C76877",
+          "#E8919D",
+          "#FDBEC5",
+          "#FFE3E7"
+        ]
+      },
+      "fx-ink": {
+        "role": "drawing",
+        "displayName": "Ribbon Ink",
+        "canonical": "#0B0C14",
+        "oklch": "oklch(15.7% 0.017 278.7)",
+        "tonalRamp": [
+          "#0A0B0E",
+          "#25262C",
+          "#43444E",
+          "#646570",
+          "#878894",
+          "#ABADB8",
+          "#CFD0D8",
+          "#EDEEF3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Homepage hero title only, filled white to silver (#B4B7CB)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles; may carry one Literata italic accent word."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Card, tile and lesson titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text in fog; ledes cap at 62ch."
+      },
+      "accent": {
+        "displayName": "Accent Italic",
+        "purpose": "The one italic word per page title, the brand's 'Desk', the footer wordmark's second word; painted peach to pink to lilac."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase resource-type column in reading lists only."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Course code badges, answer letters, inline code."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel-rest",
+        "value": "0 1px 0 rgb(255 255 255 / .04) inset, 0 18px 40px -24px rgb(0 0 0 / .9)",
+        "purpose": "Every glass panel at rest."
+      },
+      {
+        "name": "panel-lift",
+        "value": "0 1px 0 rgb(255 255 255 / .06) inset, 0 30px 60px -28px rgb(0 0 0 / 1)",
+        "purpose": "Tile, card and grid result on hover, with a 4px rise."
+      },
+      {
+        "name": "float",
+        "value": "0 40px 90px -40px rgb(0 0 0 / .9)",
+        "purpose": "The hero question card."
+      },
+      {
+        "name": "menu",
+        "value": "0 22px 44px -26px rgb(0 0 0 / .95)",
+        "purpose": "The floating glass menu."
+      },
+      {
+        "name": "popover",
+        "value": "0 24px 50px -18px rgb(0 0 0 / 1)",
+        "purpose": "Search suggestion list."
+      },
+      {
+        "name": "button-hover",
+        "value": "0 14px 30px -16px rgb(0 0 0 / .9)",
+        "purpose": "White pill on hover."
+      },
+      {
+        "name": "focus-ring-field",
+        "value": "0 0 0 3px rgb(185 168 255 / .3)",
+        "purpose": "Inputs and the chat composer on focus, with a lilac border."
+      },
+      {
+        "name": "focus-outline",
+        "value": "outline: 2px solid #FFFFFF; outline-offset: 3px",
+        "purpose": "Keyboard focus on links, buttons, chips and cards."
+      },
+      {
+        "name": "glass-sheen",
+        "value": "linear-gradient(180deg, rgb(255 255 255 / .055), rgb(255 255 255 / .015))",
+        "purpose": "Background image on every glass panel."
+      },
+      {
+        "name": "glass-blur",
+        "value": "backdrop-filter: blur(18px) saturate(150%) (menu); blur(16px) (question card); blur(22px) over 56% panel (cards over the aurora band)",
+        "purpose": "See-through glass where something moves behind."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Exponential ease-out for every state change and entrance."
+      },
+      {
+        "name": "state",
+        "value": ".15s to .2s",
+        "purpose": "Colour, border and background changes on hover and focus."
+      },
+      {
+        "name": "lift",
+        "value": ".35s",
+        "purpose": "Card and tile rise on hover."
+      },
+      {
+        "name": "rise",
+        "value": "translateY(14px) and fade in, .5s (pages), .9s staggered by .07s (hero)",
+        "purpose": "Page and hero entrance."
+      },
+      {
+        "name": "press",
+        "value": "scale(.97) buttons and chips, scale(.985) answer options",
+        "purpose": "Active state."
+      },
+      {
+        "name": "stamp",
+        "value": "scale(1.18) translateY(10px) to rest, .7s",
+        "purpose": "Big test result number."
+      },
+      {
+        "name": "journey",
+        "value": "500vh track, one screen of scroll per step; title clip-reveal .7s, sentence fades in .16s later",
+        "purpose": "Pinned 'How it works' story; islands flown through one at a time."
+      },
+      {
+        "name": "ambient",
+        "value": "5s to 14s ease-in-out alternate loops on transform and opacity",
+        "purpose": "Visuals drift, sway and breathe; paused off screen."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Freezes every scene and drawing, unpins the journey into a list, near-zero transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "359px"
+      },
+      {
+        "name": "s",
+        "value": "400px"
+      },
+      {
+        "name": "m",
+        "value": "640px"
+      },
+      {
+        "name": "single-column",
+        "value": "900px"
+      },
+      {
+        "name": "menu-wrap",
+        "value": "980px"
+      },
+      {
+        "name": "tiles-2",
+        "value": "1080px"
+      },
+      {
+        "name": "card-answers-1",
+        "value": "1150px"
+      },
+      {
+        "name": "wide-margins",
+        "value": "1500px"
+      },
+      {
+        "name": "short-laptop",
+        "value": "max-height 760px"
+      }
+    ],
+    "aurora": {
+      "arc": "Arch across the top of every page and the hero: cream left corner through rose, wine, plum, indigo, navy to teal right corner, ember glow under the middle, a dark dome keeping the middle clear (--aurora-arc).",
+      "band": "Band along the bottom of the built-in course row and behind the footer wordmark, teal left to cream right (--aurora-band).",
+      "core": "Core of light behind the islands in 'How it works' (--aurora-core).",
+      "grain": "Fractal-noise SVG tile blended with overlay as the first background layer, only where there is colour."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action on a view: a white pill with void lettering.",
+      "html": "<button class=\"ds-btn\">Browse courses</button>",
+      "css": ":host{--void:#0A0A14;--panel:#11121B;--panel-2:#191B28;--hair:#262839;--edge:#666A84;--snow:#FFFFFF;--fog:#D5D7E5;--haze:#9DA0B8;--lilac:#B9A8FF;--good:#4ADBA0;--good-soft:#10291F;--bad:#FF7D90;--bad-soft:#321420;--c-dsa:#8C9BFF;--a-peach:#FFB088;--a-pink:#F0468A;--a-violet:#7A4DFF;--a-blue:#2B4FE0;--a-teal:#19B8C6;--ease:cubic-bezier(.16,1,.3,1);--f:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace} .ds-btn{display:inline-flex;align-items:center;gap:.5rem;font:600 1rem/1.2 var(--f);color:var(--void);background:var(--snow);border:1px solid var(--snow);border-radius:999px;padding:.8rem 1.4rem;cursor:pointer;transition:background-color .2s,border-color .2s,transform .2s var(--ease),box-shadow .3s var(--ease)} .ds-btn:hover{background:#E7E2FF;border-color:#E7E2FF;box-shadow:0 14px 30px -16px rgb(0 0 0/.9)} .ds-btn:active{transform:scale(.97)} .ds-btn:focus-visible{outline:2px solid var(--snow);outline-offset:3px}"
+    },
+    {
+      "name": "Outlined Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action beside the white pill.",
+      "html": "<button class=\"ds-btn-ghost\">Create a free account</button>",
+      "css": ":host{--void:#0A0A14;--panel:#11121B;--panel-2:#191B28;--hair:#262839;--edge:#666A84;--snow:#FFFFFF;--fog:#D5D7E5;--haze:#9DA0B8;--lilac:#B9A8FF;--good:#4ADBA0;--good-soft:#10291F;--bad:#FF7D90;--bad-soft:#321420;--c-dsa:#8C9BFF;--a-peach:#FFB088;--a-pink:#F0468A;--a-violet:#7A4DFF;--a-blue:#2B4FE0;--a-teal:#19B8C6;--ease:cubic-bezier(.16,1,.3,1);--f:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace} .ds-btn-ghost{display:inline-flex;align-items:center;font:600 1rem/1.2 var(--f);color:var(--snow);background:rgb(255 255 255/.03);border:1px solid rgb(255 255 255/.3);border-radius:999px;padding:.8rem 1.4rem;cursor:pointer;transition:background-color .2s,border-color .2s,transform .2s var(--ease)} .ds-btn-ghost:hover{background:rgb(255 255 255/.1);border-color:var(--snow)} .ds-btn-ghost:active{transform:scale(.97)} .ds-btn-ghost:focus-visible{outline:2px solid var(--snow);outline-offset:3px}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Pill search field with an inset magnifier; lilac focus ring.",
+      "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-3.6-3.6\"/></svg><input type=\"search\" placeholder=\"Search any topic, like binary search tree\"></label>",
+      "css": ":host{--void:#0A0A14;--panel:#11121B;--panel-2:#191B28;--hair:#262839;--edge:#666A84;--snow:#FFFFFF;--fog:#D5D7E5;--haze:#9DA0B8;--lilac:#B9A8FF;--good:#4ADBA0;--good-soft:#10291F;--bad:#FF7D90;--bad-soft:#321420;--c-dsa:#8C9BFF;--a-peach:#FFB088;--a-pink:#F0468A;--a-violet:#7A4DFF;--a-blue:#2B4FE0;--a-teal:#19B8C6;--ease:cubic-bezier(.16,1,.3,1);--f:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace} .ds-search{position:relative;display:block;width:22rem;color:var(--haze)} .ds-search svg{position:absolute;left:1.1rem;top:50%;width:1.15rem;height:1.15rem;transform:translateY(-50%)} .ds-search input{width:100%;font:400 1rem/1.4 var(--f);color:var(--snow);background:var(--panel);border:1px solid var(--edge);border-radius:999px;padding:.8rem 1rem .8rem 2.85rem;caret-color:var(--a-peach);transition:border-color .15s,box-shadow .15s} .ds-search input::placeholder{color:var(--haze)} .ds-search input:hover{border-color:var(--haze)} .ds-search input:focus{outline:none;border-color:var(--lilac);box-shadow:0 0 0 3px rgb(185 168 255/.3)}"
+    },
+    {
+      "name": "Floating Menu",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Dark glass pill menu; the current page gets a wash plus a hairline ring.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\">CS Study <em>Desk</em></a><a class=\"ds-link\" aria-current=\"page\" href=\"#\">Home</a><a class=\"ds-link\" href=\"#\">Courses</a><a class=\"ds-link\" href=\"#\">Search</a><span class=\"ds-gap\"></span><a class=\"ds-link\" href=\"#\">Log in</a><a class=\"ds-cta\" href=\"#\">Sign up</a></nav>",
+      "css": ":host{--void:#0A0A14;--panel:#11121B;--panel-2:#191B28;--hair:#262839;--edge:#666A84;--snow:#FFFFFF;--fog:#D5D7E5;--haze:#9DA0B8;--lilac:#B9A8FF;--good:#4ADBA0;--good-soft:#10291F;--bad:#FF7D90;--bad-soft:#321420;--c-dsa:#8C9BFF;--a-peach:#FFB088;--a-pink:#F0468A;--a-violet:#7A4DFF;--a-blue:#2B4FE0;--a-teal:#19B8C6;--ease:cubic-bezier(.16,1,.3,1);--f:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace} .ds-nav{display:flex;align-items:center;gap:.15rem;min-height:3.5rem;padding:.4rem .5rem .4rem 1.2rem;background:rgb(14 15 24/.74);backdrop-filter:blur(18px) saturate(150%);border:1px solid rgb(255 255 255/.12);border-radius:999px;box-shadow:0 22px 44px -26px rgb(0 0 0/.95);font-family:var(--f)} .ds-brand{font-weight:800;font-size:1.2rem;letter-spacing:-.02em;color:var(--snow);text-decoration:none;margin-right:1.5rem} .ds-brand em{font-family:Literata,Georgia,serif;font-weight:600;background:linear-gradient(100deg,var(--a-peach),var(--a-pink) 70%,var(--lilac));-webkit-background-clip:text;background-clip:text;color:transparent} .ds-link{color:var(--fog);font-weight:500;font-size:.95rem;text-decoration:none;padding:.45rem .8rem;border-radius:999px;transition:color .2s,background-color .2s} .ds-link:hover{color:var(--snow);background:rgb(255 255 255/.08)} .ds-link[aria-current=page]{color:var(--snow);background:rgb(255 255 255/.13);box-shadow:inset 0 0 0 1px rgb(255 255 255/.42)} .ds-link:focus-visible,.ds-cta:focus-visible{outline:2px solid var(--snow);outline-offset:3px} .ds-gap{flex:1} .ds-cta{font-weight:600;font-size:.9rem;color:var(--void);background:var(--snow);border-radius:999px;padding:.5rem 1rem;text-decoration:none;margin-left:.4rem} .ds-cta:hover{background:#E7E2FF}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pill filter or suggestion; a pressed toggle goes solid white.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Wikipedia</button><button class=\"ds-chip\" aria-pressed=\"false\">YouTube</button><button class=\"ds-chip\">Binary search</button></div>",
+      "css": ":host{--void:#0A0A14;--panel:#11121B;--panel-2:#191B28;--hair:#262839;--edge:#666A84;--snow:#FFFFFF;--fog:#D5D7E5;--haze:#9DA0B8;--lilac:#B9A8FF;--good:#4ADBA0;--good-soft:#10291F;--bad:#FF7D90;--bad-soft:#321420;--c-dsa:#8C9BFF;--a-peach:#FFB088;--a-pink:#F0468A;--a-violet:#7A4DFF;--a-blue:#2B4FE0;--a-teal:#19B8C6;--ease:cubic-bezier(.16,1,.3,1);--f:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace} .ds-chips{display:flex;gap:.5rem} .ds-chip{font:500 .92rem/1.2 var(--f);color:var(--snow);background:rgb(255 255 255/.05);border:1px solid rgb(255 255 255/.2);border-radius:999px;padding:.52rem .95rem;cursor:pointer;transition:background-color .2s,border-color .2s,transform .2s var(--ease)} .ds-chip:hover{border-color:var(--lilac);background:rgb(185 168 255/.13)} .ds-chip:active{transform:scale(.97)} .ds-chip:focus-visible{outline:2px solid var(--snow);outline-offset:3px} .ds-chip[aria-pressed=true]{background:var(--snow);border-color:var(--snow);color:var(--void)} .ds-chip[aria-pressed=false]{color:var(--haze)}"
+    },
+    {
+      "name": "Course Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Glass card with hairline, code badge and course-coloured hover border.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-code\">DSA</span><h3>Data Structures and Algorithms</h3><p>Arrays, trees, graphs and the algorithms that use them.</p><span class=\"ds-meta\">8-question test</span></a>",
+      "css": ":host{--void:#0A0A14;--panel:#11121B;--panel-2:#191B28;--hair:#262839;--edge:#666A84;--snow:#FFFFFF;--fog:#D5D7E5;--haze:#9DA0B8;--lilac:#B9A8FF;--good:#4ADBA0;--good-soft:#10291F;--bad:#FF7D90;--bad-soft:#321420;--c-dsa:#8C9BFF;--a-peach:#FFB088;--a-pink:#F0468A;--a-violet:#7A4DFF;--a-blue:#2B4FE0;--a-teal:#19B8C6;--ease:cubic-bezier(.16,1,.3,1);--f:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace} .ds-card{display:flex;flex-direction:column;gap:.55rem;width:18rem;padding:1.25rem 1.35rem 1.2rem;border-radius:20px;background-color:var(--panel);background-image:linear-gradient(180deg,rgb(255 255 255/.055),rgb(255 255 255/.015));border:1px solid var(--hair);box-shadow:0 1px 0 rgb(255 255 255/.04) inset,0 18px 40px -24px rgb(0 0 0/.9);color:var(--fog);text-decoration:none;font-family:var(--f);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .2s} .ds-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c-dsa) 60%,var(--hair));box-shadow:0 1px 0 rgb(255 255 255/.06) inset,0 30px 60px -28px rgb(0 0 0/1)} .ds-card:focus-visible{outline:2px solid var(--snow);outline-offset:3px} .ds-card h3{margin:0;color:var(--snow);font-size:1.3rem;font-weight:650;letter-spacing:-.01em;line-height:1.25} .ds-card p{margin:0;color:var(--haze);font-size:.95rem} .ds-meta{font-size:.82rem;color:var(--haze)} .ds-code{align-self:flex-start;font:700 .72rem/1 var(--m);letter-spacing:.04em;color:var(--void);background:var(--c-dsa);padding:.42rem .55rem;border-radius:6px}"
+    },
+    {
+      "name": "Answer Option",
+      "kind": "custom",
+      "refersTo": "answer-option",
+      "description": "Test answer: mono letter circle, lilac hover, green or coral after answering.",
+      "html": "<div class=\"ds-opts\"><button class=\"ds-opt\"><span>A</span>Stack</button><button class=\"ds-opt ds-correct\"><span>B</span>Queue</button><button class=\"ds-opt ds-wrong\"><span>C</span>Priority queue</button></div>",
+      "css": ":host{--void:#0A0A14;--panel:#11121B;--panel-2:#191B28;--hair:#262839;--edge:#666A84;--snow:#FFFFFF;--fog:#D5D7E5;--haze:#9DA0B8;--lilac:#B9A8FF;--good:#4ADBA0;--good-soft:#10291F;--bad:#FF7D90;--bad-soft:#321420;--c-dsa:#8C9BFF;--a-peach:#FFB088;--a-pink:#F0468A;--a-violet:#7A4DFF;--a-blue:#2B4FE0;--a-teal:#19B8C6;--ease:cubic-bezier(.16,1,.3,1);--f:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace} .ds-opts{display:grid;gap:.65rem;width:20rem} .ds-opt{display:flex;align-items:center;gap:.75rem;text-align:left;font:500 1rem/1.35 var(--f);color:var(--snow);background:rgb(255 255 255/.04);border:1px solid var(--edge);border-radius:12px;padding:.8rem 1rem;cursor:pointer;transition:border-color .15s,background-color .15s,transform .2s var(--ease)} .ds-opt span{display:grid;place-content:center;width:2rem;height:2rem;flex:none;border-radius:50%;background:rgb(255 255 255/.1);color:var(--fog);font:700 .82rem/1 var(--m);transition:background-color .15s,color .15s} .ds-opt:hover{border-color:var(--lilac);background:rgb(185 168 255/.13)} .ds-opt:hover span{background:var(--lilac);color:var(--void)} .ds-opt:active{transform:scale(.985)} .ds-opt:focus-visible{outline:2px solid var(--snow);outline-offset:3px} .ds-correct,.ds-correct:hover{border-color:var(--good);background:var(--good-soft)} .ds-correct span,.ds-correct:hover span{background:var(--good);color:var(--void)} .ds-wrong,.ds-wrong:hover{border-color:var(--bad);background:var(--bad-soft)} .ds-wrong span,.ds-wrong:hover span{background:var(--bad);color:var(--void)}"
+    },
+    {
+      "name": "Question Card",
+      "kind": "card",
+      "refersTo": "question-card",
+      "description": "Hero sample question: blurred glass ringed by a one-pixel bright aurora line.",
+      "html": "<div class=\"ds-q\"><span class=\"ds-q-c\">Data Structures and Algorithms</span><p>Breadth-first search on a graph is normally implemented with which structure?</p></div>",
+      "css": ":host{--void:#0A0A14;--panel:#11121B;--panel-2:#191B28;--hair:#262839;--edge:#666A84;--snow:#FFFFFF;--fog:#D5D7E5;--haze:#9DA0B8;--lilac:#B9A8FF;--good:#4ADBA0;--good-soft:#10291F;--bad:#FF7D90;--bad-soft:#321420;--c-dsa:#8C9BFF;--a-peach:#FFB088;--a-pink:#F0468A;--a-violet:#7A4DFF;--a-blue:#2B4FE0;--a-teal:#19B8C6;--ease:cubic-bezier(.16,1,.3,1);--f:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace} .ds-q{position:relative;width:24rem;display:flex;flex-direction:column;gap:1rem;padding:1.5rem;border-radius:24px;background:rgb(15 16 25/.68);backdrop-filter:blur(16px);box-shadow:0 40px 90px -40px rgb(0 0 0/.9);font-family:var(--f)} .ds-q::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(90deg,var(--a-peach),var(--a-pink) 26%,var(--a-violet) 52%,var(--a-blue) 76%,var(--a-teal));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none} .ds-q-c{font-size:.88rem;font-weight:500;color:var(--fog)} .ds-q p{margin:0;color:var(--snow);font-size:1.35rem;font-weight:700;line-height:1.25;letter-spacing:-.015em}"
+    },
+    {
+      "name": "Score Pill",
+      "kind": "chip",
+      "refersTo": "score-pill",
+      "description": "Tabular score: lilac by default, green with a check when passed, outlined when empty.",
+      "html": "<div style=\"display:flex;gap:.5rem\"><span class=\"ds-score\">Best 62%</span><span class=\"ds-score ds-pass\">Passed 88%</span><span class=\"ds-score ds-none\">Not taken</span></div>",
+      "css": ":host{--void:#0A0A14;--panel:#11121B;--panel-2:#191B28;--hair:#262839;--edge:#666A84;--snow:#FFFFFF;--fog:#D5D7E5;--haze:#9DA0B8;--lilac:#B9A8FF;--good:#4ADBA0;--good-soft:#10291F;--bad:#FF7D90;--bad-soft:#321420;--c-dsa:#8C9BFF;--a-peach:#FFB088;--a-pink:#F0468A;--a-violet:#7A4DFF;--a-blue:#2B4FE0;--a-teal:#19B8C6;--ease:cubic-bezier(.16,1,.3,1);--f:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace} .ds-score{display:inline-flex;align-items:center;gap:.3rem;font:600 .78rem/1 var(--f);padding:.38rem .65rem;border-radius:999px;background:rgb(185 168 255/.13);color:var(--lilac);font-variant-numeric:tabular-nums} .ds-pass{background:var(--good-soft);color:var(--good)} .ds-none{background:transparent;box-shadow:inset 0 0 0 1px rgb(255 255 255/.2);color:var(--haze)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Study Desk at Night",
+    "overview": "**Creative North Star: \"The Study Desk at Night\"**\n\nComputer science as a space you move through at night. Every page stands on a clean near-black ground; a dusky aurora (cream, rose, coral ember, wine, plum, indigo, navy, deep teal) hangs across the top edge like the last light of the sky, with film grain inside the colour and nowhere else. Over it float dark glass panels with hairline borders, a floating glass pill menu, a white pill as the one main action, and an outlined pill beside it. Beneath and behind the content run a faint white grid floor that curls up at the sides, a field of stars, and illustrated night-sky visuals drawn in the site's own palette: a softly glowing planet with fine orbit lines, a crescent moon, small floating rocky islands, loose rocks, and clusters of small squares.\n\nThe density is calm: short lists, wide margins, generous gaps between sections, one idea per panel. Type does the talking: a heavy, tightly tracked grotesk for headings, with a single Literata italic word in the page title painted peach to pink. The brighter aurora (peach, pink, violet, blue, teal) is kept for thin things only: one-pixel rings, the logo, the loading mark and that one accent word.\n\nMotion is a slow glide: exponential ease-out for every state change, visuals that drift, sway or breathe on long alternating loops, a grid that swells under the pointer, and a camera that flies forward as the page scrolls. Reduced motion freezes every scene and unpins the scroll story. Confirmed rejections, both by the owner: violet and magenta on black, and a light periwinkle-and-peach theme; flat-shaded canvas cubes and balls, and detailed isometric 3D objects in any main view.",
+    "keyCharacteristics": [
+      "Whole site dark: near-black base, light text, no light pages.",
+      "Aurora is always a soft, grained cloud that fades into a neighbouring cloud colour before it fades into the base; never a flat fill.",
+      "Glass panels: dark fill, faint top sheen, one-pixel hairline, neutral black shadow.",
+      "White pill primary, outlined pill secondary; everything clickable that is not a field is a pill.",
+      "Heavy grotesk headings with one italic serif accent word per page title.",
+      "Illustrated night-sky visuals for atmosphere; small 3D objects only on course tiles.",
+      "One colour per course, carried into its code badge, progress bar, hover border and header glow."
+    ],
+    "rules": [
+      {
+        "name": "The One Palette Block Rule",
+        "body": "Every colour lives in the palette block at the top of `frontend/css/site.css` as 6-digit hex; the canvases and drawings read it from there. Change a colour there, never at the point of use.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cloud, Never Fill Rule",
+        "body": "Cloud colours appear only as soft radial gradients with grain blended into them, each fading into another cloud colour before it reaches the base. A flat block of rose or plum is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Thin Bright Rule",
+        "body": "Bright aurora colours are for one-pixel lines, the logo, the loader and one accent word. They never fill a surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Clean Ground Rule",
+        "body": "Grain sits inside colour only (overlay blend); the near-black base stays clean.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Italic Word Rule",
+        "body": "A page title may carry one Literata italic word (500, -0.035em) painted peach to pink to lilac. The brand's \"Desk\" and the footer wordmark's second word follow the same rule. Never more than one per heading, and never in body text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tight Heading Rule",
+        "body": "Headings track negative (-0.01em to -0.04em) and balance their lines; body text never tracks.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every score, count, step index and percentage uses tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Clear Text Rule",
+        "body": "Visuals keep to margins, corners and the strips above and below content. Nothing sits behind a heading or on a card; on narrow screens visuals are hidden or dimmed rather than allowed to cross text.",
+        "section": "layout"
+      },
+      {
+        "name": "The Neutral Shadow Rule",
+        "body": "Shadows are black only, never tinted with an accent or course colour. Colour reaches a panel through its border or a cloud inside it, not through its shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Hairline Ring Rule",
+        "body": "The two showcase panels (question card, sign-up band) take a one-pixel bright aurora ring instead of the grey hairline. Nothing else does.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do take every colour from the palette block in `frontend/css/site.css`, as 6-digit hex.",
+      "Do keep the whole site dark: void ground, panel surfaces, snow headings, fog body text, haze secondary text.",
+      "Do draw the aurora as soft grained radial clouds that fade into a neighbouring cloud colour before the base, along the top edge (arch) or bottom edge (band) of a box.",
+      "Do make the white pill the one main action on a view, with an outlined pill beside it for the secondary.",
+      "Do use a single Literata italic accent word in a page title, painted peach to pink to lilac.",
+      "Do give every glass panel a 1px hairline border, the faint top sheen and a neutral black shadow.",
+      "Do carry a course's colour through every course-coloured element, with void lettering on it.",
+      "Do keep illustrated visuals to margins, corners and strips clear of text, and let them pause off screen.",
+      "Do use the exponential ease-out (cubic-bezier(.16, 1, .3, 1)) for state changes, and freeze scenes and unpin the scroll story under reduced motion."
+    ],
+    "donts": [
+      "Don't bring back the rejected themes: violet and magenta on black, or the light periwinkle-and-peach theme.",
+      "Don't put a light page, a light panel or a white card anywhere in the site.",
+      "Don't fill a surface with a bright aurora colour; peach, pink, violet, blue and teal are for one-pixel lines, the logo, the loader and the accent word.",
+      "Don't lay film grain on the bare void ground.",
+      "Don't put 3D objects in the hero or any main view; they live only as the small object on each course tile. Flat-shaded canvas cubes and balls, and the isometric platform, rack, coin and puzzle cube as hero pieces, were both rejected by the owner.",
+      "Don't copy the owner's reference pictures or add people or characters to the visuals; draw original pieces in the site palette.",
+      "Don't place a visual behind a heading or on top of a card.",
+      "Don't tint shadows with an accent or course colour.",
+      "Don't use more than one italic accent word in a heading, or the italic serif in body text.",
+      "Don't set tracked uppercase labels above headings; uppercase is reserved for the resource-type column of a reading list."
+    ]
+  }
+}
