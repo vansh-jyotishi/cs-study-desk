@@ -16,3 +16,8 @@ Thumbs.db
 
 # AI-generated courses when running the backend without Docker
 backend/data/
+
+# local tool files
+.gemini/
+.claude/
+.impeccable/hook.cache.json
